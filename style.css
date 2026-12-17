@@ -120,6 +120,9 @@ h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em}
 .page-hero h1{margin:0}
 .prose{max-width:760px}
 .prose h2{font-size:1.25rem;margin-top:1.6em}
+.prose h3{font-size:1.05rem;margin-top:1.3em}
+.prose ul{padding-left:1.3em;margin:0 0 1em}
+.prose li{margin-bottom:.4em}
 .site-footer{background:#070B17;color:var(--mute);padding:36px 0;font-size:.92rem}
 .site-footer p{margin:0 0 8px}
 .site-footer a{color:#8CC4FF}

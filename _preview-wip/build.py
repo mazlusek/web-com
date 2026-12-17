@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the static CS/EN pages of the Mazlusek website into the given output directory."""
-import sys, pathlib
+import sys, pathlib, html
 
 OUT = pathlib.Path(sys.argv[1])
 BASE = "https://mazlusek.com"
@@ -373,7 +373,38 @@ BMS = {
   ("Effective","Effective from 27 November 2026.")]),
 }
 
-APPS = {"jervis": JERVIS, "puklic": PUKLIC, "bms-script-designer": BMS}
+POLICY_DIR = pathlib.Path(__file__).parent / "policies"
+
+def markdown_policy(name, lang):
+    lines = (POLICY_DIR / f"{name}-{lang}.md").read_text(encoding="utf-8").splitlines()
+    title = lines[0].lstrip("# ").strip()
+    out, para, items = [], [], []
+    def flush():
+        nonlocal para, items
+        if para:
+            out.append("<p>" + "<br>".join(html.escape(x) for x in para) + "</p>")
+        if items:
+            out.append("<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in items) + "</ul>")
+        para, items = [], []
+    for line in lines[1:]:
+        if line.startswith("### "):
+            flush(); out.append(f"<h3>{html.escape(line[4:].strip())}</h3>")
+        elif line.startswith("## "):
+            flush(); out.append(f"<h2>{html.escape(line[3:].strip())}</h2>")
+        elif line.startswith("- "):
+            if para: flush()
+            items.append(line[2:].strip())
+        elif line.strip():
+            if items: flush()
+            para.append(line.strip())
+        else:
+            flush()
+    flush()
+    return title, "".join(out)
+
+KALKULACKA = {lang: markdown_policy("kalkulacka-zdravi", lang) for lang in ("cs", "en")}
+
+APPS = {"jervis": JERVIS, "puklic": PUKLIC, "bms-script-designer": BMS, "kalkulacka-zdravi": KALKULACKA}
 
 def privacy(c, app=None):
     lang = c["lang"]
@@ -381,7 +412,7 @@ def privacy(c, app=None):
     cs_path, en_path = (f"/privacy/{app}/", f"/en/privacy/{app}/") if app else ("/privacy/", "/en/privacy/")
     h = head(c, f"{t} – Mazlušek s.r.o.", t, cs_path, en_path, og=False) + LOGO_SYMBOL + header(c)
     h += f'<main id="main"><section class="page-hero"><div class="wrap"><h1>{t}</h1></div></section><section class="sec light"><div class="wrap prose">'
-    h += "".join(f'<h2>{a}</h2><p>{b}</p>' for a, b in items)
+    h += items if isinstance(items, str) else "".join(f'<h2>{a}</h2><p>{b}</p>' for a, b in items)
     return h + "</div></section></main>" + footer(c)
 
 def not_found(c):
@@ -404,4 +435,6 @@ write("privacy/puklic/index.html", privacy(L["cs"], "puklic"))
 write("en/privacy/puklic/index.html", privacy(L["en"], "puklic"))
 write("privacy/bms-script-designer/index.html", privacy(L["cs"], "bms-script-designer"))
 write("en/privacy/bms-script-designer/index.html", privacy(L["en"], "bms-script-designer"))
+write("privacy/kalkulacka-zdravi/index.html", privacy(L["cs"], "kalkulacka-zdravi"))
+write("en/privacy/kalkulacka-zdravi/index.html", privacy(L["en"], "kalkulacka-zdravi"))
 write("404.html", not_found(L["cs"]))

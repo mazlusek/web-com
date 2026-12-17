@@ -1,0 +1,87 @@
+# Privacy Policy: Health Calculator (Kalkulacka zdravi)
+
+Last updated: 2026-12-17
+
+## 1. Who we are
+
+The app Health Calculator (Kalkulacka zdravi) is published by:
+
+Mazlušek s.r.o., company ID (IČO) 07656980
+Vršovců 2120/1a, 709 00 Ostrava, Czech Republic
+E-mail: info@mazlusek.com
+
+In this policy "we" means Mazlušek s.r.o. We are the controller for the processing described in sections 3 and 4 that we determine. Google and Apple act as independent controllers for their own processing (section 5).
+
+## 2. The short version
+
+- We do not run any server for this app. There are no accounts, no sign-up, no sync and no cloud backup operated by us.
+- The values you enter into the calculators and the results are processed on your device. The app does not send them to us or to anyone else.
+- The app shows ads (Google AdMob). To show them, Google's advertising software on your device communicates with Google. In the EEA and the UK it does so only after you give consent.
+- The ad-free purchase is handled entirely by Google Play or the Apple App Store.
+
+## 3. Data that stays on your device
+
+The app stores the following in the app's private storage on your device:
+
+- that you acknowledged the health notice at first launch;
+- your language choice, your default unit system and whether history is switched on;
+- only if you switch history on: up to 50 saved results (which calculator, date and time, the numeric result and its category). The measurements you typed in (such as height, weight, age, waist) are not part of the saved history.
+
+We do not receive, see or copy this data, so we do not process it as a controller; it is under your control on your device. Health-related values you enter are orientation values that stay on your device and are not transmitted by the app. History is off by default. You can delete it at any time by switching history off or tapping "Clear all" on the History screen, and you remove all app data by uninstalling the app.
+
+Security note: the app keeps this data in the standard storage of your operating system, protected by the operating system's app sandbox. At the time of this version the app does not add its own encryption on top of that. Your device's own protections (screen lock, device encryption) apply. Depending on your device settings, the operating system may include app data in backups that you control (for example Android backup to your Google account or an iPhone backup to iCloud or a computer). These backups are made by the operating system under your own account, not by us.
+
+## 4. Ads, consent and purchases
+
+### Ads
+
+The free version shows a banner ad on the home and settings screens. It is never shown on calculator, result or history screens. Ads are served by Google AdMob using the Google Mobile Ads SDK. When an ad is requested, Google's software on your device may process, for advertising, analytics and fraud prevention, according to Google's own disclosure for this SDK: IP address (which may be used to estimate general location), interactions with ads and the app (for example app launches, taps, video views), diagnostic information (for example crash logs and performance), and device identifiers such as the advertising ID. Data sent by the SDK is encrypted in transit (TLS). The app does not pass any keywords, health values or other information that we hold to the ad SDK. The ad requests are configured with the maximum content rating "G", and not as child-directed.
+
+### Consent
+
+The app uses Google's User Messaging Platform (UMP). In the EEA and the UK (and wherever the law requires), the app asks for your consent before any ad is requested and before the ad software is started. If you do not consent, no ads are requested. You can change your choice at any time in Settings under "Privacy and ads" > "Manage consent settings" (shown when the consent platform requires it). On iOS the app does not use the App Tracking Transparency prompt. You can also limit ad personalization in the settings of your device (for example resetting or deleting the advertising ID).
+
+### Purchase "Remove ads"
+
+The one-time purchase is processed by Google Play (Android) or Apple App Store (iOS). We do not receive your payment details or your name. The app only asks the store whether the purchase is owned, so that it can hide ads, and you can use "Restore purchase" in Settings on a new device. Desktop versions of the app contain no ads and no purchase.
+
+## 5. Legal basis
+
+- Ads and the use of identifiers and similar technologies on your device by the advertising software: your consent (Article 6(1)(a) GDPR and the corresponding national rules on access to information stored on devices), requested through the consent dialog. You may withdraw consent at any time in the app settings; this does not affect processing done before withdrawal.
+- Processing by Google for its own purposes (for example ad delivery, measurement, fraud prevention) and by Google Play and Apple for the purchase: they act as independent controllers on their own legal bases (for the purchase, performance of the contract with the store, Article 6(1)(b)). Their notices apply.
+- Contacting us by e-mail: our legitimate interest in answering you, or the need to handle your request (Article 6(1)(f) and (b) GDPR). We keep such e-mails only as long as needed to answer and document the request.
+
+## 6. Recipients and transfers
+
+- Google (advertising software, consent platform, Google Play): Google Ireland Limited for users in the EEA and Switzerland, Google LLC and affiliates elsewhere. See Google's privacy policy and the Google Mobile Ads SDK disclosures.
+- Apple (App Store, StoreKit) for iOS users. See Apple's privacy policy.
+- We do not sell your data and we do not share any data with other recipients, because we do not receive app data.
+- Because Google and Apple operate globally, your data may be transferred outside the EEA by them as independent controllers, under the safeguards described in their own notices (such as the EU-US Data Privacy Framework certification or standard contractual clauses). We do not ourselves transfer any app data.
+
+## 7. Retention
+
+- Data stored by the app stays on your device until you delete it (history: until you clear it or switch history off; everything: until you uninstall the app).
+- Retention of data processed by Google and Apple is governed by their notices. We do not hold it.
+- E-mails to info@mazlusek.com are kept only as long as needed to handle your request.
+
+## 8. Your rights
+
+Under the GDPR you have the right of access, rectification, erasure, restriction, data portability and objection, the right to withdraw consent at any time, and the right to lodge a complaint with a supervisory authority (in the Czech Republic: Úřad pro ochranu osobních údajů, uoou.gov.cz).
+
+How to use them: because we hold no personal data of app users, most rights are exercised directly on your device (delete history, uninstall, change consent in the app settings) or with Google and Apple (their account and ad settings and privacy request tools). You may also write to info@mazlusek.com and we will answer and point you to the right place.
+
+## 9. Children
+
+The app is intended for adults. The calculators accept only age 18 and over and the app is not directed to people under 18. We do not knowingly process personal data of children.
+
+## 10. Health notice
+
+The app provides orientation information only. It is not a medical device, makes no diagnosis and does not replace the advice of a doctor. Values you enter and the results stay on your device and the app does not transmit them.
+
+## 11. Changes
+
+We may update this policy, for example when the app changes. The current version is available at the address given in the store listing and shows the date of the last update at the top. Material changes will be reflected in the app update notes.
+
+## 12. Contact
+
+Mazlušek s.r.o., Vršovců 2120/1a, 709 00 Ostrava, Czech Republic, info@mazlusek.com
