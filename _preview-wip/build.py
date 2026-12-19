@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the static CS/EN pages of the Mazlusek website into the given output directory."""
-import sys, pathlib, html
+import sys, pathlib, html, re
 
 OUT = pathlib.Path(sys.argv[1])
 BASE = "https://mazlusek.com"
@@ -415,6 +415,18 @@ def privacy(c, app=None):
     h += items if isinstance(items, str) else "".join(f'<h2>{a}</h2><p>{b}</p>' for a, b in items)
     return h + "</div></section></main>" + footer(c)
 
+def license_page(c):
+    blocks = (POLICY_DIR / "free-pascal-license.txt").read_text(encoding="utf-8").strip().split("\n\n")
+    title, body = blocks[0].strip(), blocks[1:]
+    parts = []
+    for block in body:
+        text = " ".join(x.strip() for x in block.splitlines())
+        numbered = re.fullmatch(r"\d+\. [^.]+", text)
+        parts.append(f"<h2>{html.escape(text)}</h2>" if numbered else f"<p>{html.escape(text)}</p>")
+    h = head(c, f"{title} – Mazlušek s.r.o.", title, "/free-pascal/license/", "/free-pascal/license/", og=False) + LOGO_SYMBOL + header(c)
+    h += f'<main id="main"><section class="page-hero"><div class="wrap"><h1>{html.escape(title)}</h1></div></section><section class="sec light"><div class="wrap prose">'
+    return h + "".join(parts) + "</div></section></main>" + footer(c)
+
 def not_found(c):
     h = head(c, "404 – Mazlušek s.r.o.", "404", "/", "/en/", robots="noindex", og=False) + LOGO_SYMBOL + header(c)
     return h + (f'<main id="main"><section class="page-hero"><div class="wrap"><h1>404</h1></div></section><section class="sec light"><div class="wrap prose">'
@@ -437,4 +449,5 @@ write("privacy/bms-script-designer/index.html", privacy(L["cs"], "bms-script-des
 write("en/privacy/bms-script-designer/index.html", privacy(L["en"], "bms-script-designer"))
 write("privacy/kalkulacka-zdravi/index.html", privacy(L["cs"], "kalkulacka-zdravi"))
 write("en/privacy/kalkulacka-zdravi/index.html", privacy(L["en"], "kalkulacka-zdravi"))
+write("free-pascal/license/index.html", license_page(L["en"]))
 write("404.html", not_found(L["cs"]))

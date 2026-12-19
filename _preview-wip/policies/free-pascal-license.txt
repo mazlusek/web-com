@@ -1,0 +1,79 @@
+Free Pascal Plugin Freeware License
+
+Copyright (c) 2026 Mazlušek s.r.o., Vršovců 2120/1a, 709 00 Ostrava, Czech Republic
+Contact: info@mazlusek.com
+
+1. Definitions
+
+"Software" means the Free Pascal plugin for IntelliJ Platform (also referred to as the
+Delphi IntelliJ plugin), in binary form, together with its documentation, as released by
+Mazlušek s.r.o. ("Licensor"). "You" means the person or legal entity using the Software.
+
+2. Grant of licence
+
+The Licensor grants You a worldwide, non-exclusive, non-transferable, royalty-free licence
+to download, install and use the Software free of charge for personal, educational and
+commercial purposes, on any number of computers. No registration and no licence key are
+required.
+
+3. Distribution
+
+The Software is distributed only by the Licensor, that is through the Licensor's website,
+JetBrains Marketplace and the Licensor's official releases. You may not redistribute,
+sell, rent, lease, sublicense or host copies of the Software, alone or as part of another
+product or service, without the prior written consent of the Licensor. Installing the
+Software on Your own computers, or those of Your organisation, for its own use is not
+redistribution.
+
+4. Restrictions
+
+The Software is not open source and no source code is licensed to You. You may not modify
+the Software or create derivative works of it, and You may not reverse engineer,
+decompile or disassemble it, except to the extent that applicable law expressly permits
+this despite this restriction. You may not remove or alter copyright notices.
+
+5. Ownership
+
+The Software is licensed, not sold. The Licensor retains all ownership and all rights not
+expressly granted to You in this licence, including all intellectual property rights.
+
+6. Third-party components and trademarks
+
+The Software does not contain a compiler. IntelliJ Platform, Free Pascal, Lazarus,
+Delphi and Wine are separate products of their respective owners and are subject to
+their own licences; see the file NOTICE. All trademarks belong to their owners. The
+Software is not affiliated with, endorsed by or sponsored by them.
+
+7. Future versions and earlier versions
+
+The Licensor may release future versions of the Software, including paid versions, under
+different terms. The terms under which You have already obtained a version are not
+changed retroactively for that version. Version 0.1.1 was previously published under the
+Apache License, Version 2.0 and remains available to those who obtained it under that
+licence; this licence applies to all other versions unless their release states
+otherwise.
+
+8. Disclaimer of warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, NON-INFRINGEMENT AND UNINTERRUPTED OR ERROR-FREE OPERATION. YOU USE THE SOFTWARE
+AT YOUR OWN RISK.
+
+9. Limitation of liability
+
+To the maximum extent permitted by applicable law, the Licensor is not liable for any
+damages arising from the use of, or inability to use, the Software, including loss of data,
+loss of profit or indirect, incidental or consequential damages, whether in contract,
+tort or otherwise. Nothing in this licence excludes or limits liability that cannot be
+excluded or limited by law.
+
+10. Termination
+
+This licence terminates automatically if You breach it. On termination You must stop
+using the Software and delete all copies of it.
+
+11. Governing law
+
+This licence is governed by the laws of the Czech Republic. Disputes are decided by the
+competent courts of the Czech Republic, unless mandatory law provides otherwise.
