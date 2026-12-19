@@ -25,9 +25,10 @@ Aplikace ukládá do soukromého úložiště aplikace ve vašem zařízení:
 
 - informaci, že jste při prvním spuštění potvrdili zdravotní upozornění;
 - volbu jazyka, výchozí soustavu jednotek a zda je zapnutá historie;
-- pouze pokud historii zapnete: nejvýše 50 uložených výsledků (která kalkulačka, datum a čas, číselný výsledek a jeho kategorie). Zadané míry (například výška, hmotnost, věk, obvod pasu) součástí uložené historie nejsou.
+- pokud to nevypnete: naposledy zadané hodnoty (výška, hmotnost, věk, obvod pasu, boků a krku, pohlaví a úroveň aktivity), aby je kalkulačky předvyplnily a nemuseli byste je zadávat znovu;
+- pouze pokud historii zapnete: nejvýše 50 uložených výsledků (která kalkulačka, datum a čas, číselný výsledek a jeho kategorie). Zadané míry součástí uložené historie nejsou.
 
-Tato data nepřijímáme, nevidíme je ani je nekopírujeme, takže je jako správce nezpracováváme; jsou ve vašem zařízení pod vaší kontrolou. Zdravotní hodnoty, které zadáte, jsou orientační a zůstávají ve vašem zařízení; aplikace je nepřenáší. Historie je ve výchozím stavu vypnutá. Smazat ji můžete kdykoli vypnutím historie nebo tlačítkem "Smazat vše" na obrazovce Historie a všechna data aplikace odstraníte odinstalací aplikace.
+Tato data nepřijímáme, nevidíme je ani je nekopírujeme, takže je jako správce nezpracováváme; jsou ve vašem zařízení pod vaší kontrolou. Zdravotní hodnoty, které zadáte, jsou orientační a zůstávají ve vašem zařízení; aplikace je nepřenáší. Historie je ve výchozím stavu vypnutá. Zapamatované hodnoty smažete kdykoli v Nastavení (vypnutím „Pamatovat zadané hodnoty“ nebo tlačítkem „Smazat uložené hodnoty“). Historii můžete smazat kdykoli vypnutím historie nebo tlačítkem "Smazat vše" na obrazovce Historie a všechna data aplikace odstraníte odinstalací aplikace.
 
 Poznámka k zabezpečení: aplikace ukládá tato data pouze ve vašem zařízení, v privátním úložišti aplikace, a každou uloženou hodnotu šifruje algoritmem AES-256-GCM. Šifrovací klíč vzniká ve vašem zařízení a nikdy ho neopouští: v Androidu je vygenerován v Android Keystore, v iPhonu je uložen v Keychain a není součástí záloh zařízení, na počítači je uložen v úložišti klíčů operačního systému (macOS Keychain, Správce pověření Windows, Secret Service v Linuxu); pokud takové úložiště není k dispozici, použije se soubor s klíčem ve složce vašeho uživatelského profilu, který by mohly přečíst jiné programy běžící pod vaším uživatelským účtem. Platí i ochrana vašeho zařízení (zámek obrazovky, šifrování zařízení). V Androidu aplikace vypíná cloudovou zálohu Androidu i přenos dat mezi zařízeními. U iPhonu může záloha do iCloudu nebo do počítače obsahovat uložené hodnoty aplikace, ale jen v zašifrované podobě a bez klíče. Pokud se uložená data už nepodaří dešifrovat (například po obnově do jiného zařízení), aplikace vás na to upozorní a nabídne jejich smazání.
 
@@ -62,7 +63,7 @@ Jednorázový nákup zpracovává Google Play (Android) nebo Apple App Store (iO
 
 ## 7. Doba uchování
 
-- Data uložená aplikací zůstávají ve vašem zařízení, dokud je nesmažete (historie: dokud ji nevymažete nebo nevypnete historii; vše: dokud aplikaci neodinstalujete).
+- Data uložená aplikací zůstávají ve vašem zařízení, dokud je nesmažete (zapamatované hodnoty: dokud je nesmažete nebo nevypnete pamatování; historie: dokud ji nevymažete nebo nevypnete historii; vše: dokud aplikaci neodinstalujete).
 - Dobu uchování dat zpracovávaných Googlem a Applem určují jejich oznámení. My je neuchováváme.
 - E-maily na info@mazlusek.com uchováváme jen po dobu nutnou k vyřízení vaší žádosti.
 

@@ -25,9 +25,10 @@ The app stores the following in the app's private storage on your device:
 
 - that you acknowledged the health notice at first launch;
 - your language choice, your default unit system and whether history is switched on;
-- only if you switch history on: up to 50 saved results (which calculator, date and time, the numeric result and its category). The measurements you typed in (such as height, weight, age, waist) are not part of the saved history.
+- unless you switch it off: the values you typed in most recently (height, weight, age, waist, hip, neck, sex and activity level), so the calculators can prefill them and you do not have to enter them again;
+- only if you switch history on: up to 50 saved results (which calculator, date and time, the numeric result and its category). The measurements you typed in are not part of the saved history.
 
-We do not receive, see or copy this data, so we do not process it as a controller; it is under your control on your device. Health-related values you enter are orientation values that stay on your device and are not transmitted by the app. History is off by default. You can delete it at any time by switching history off or tapping "Clear all" on the History screen, and you remove all app data by uninstalling the app.
+We do not receive, see or copy this data, so we do not process it as a controller; it is under your control on your device. Health-related values you enter are orientation values that stay on your device and are not transmitted by the app. History is off by default. You can delete remembered values at any time in Settings (switch off "Remember entered values" or tap "Delete saved values"), and you can delete history by switching history off or tapping "Clear all" on the History screen, and you remove all app data by uninstalling the app.
 
 Security note: the app stores this data only on your device, in the app's private storage, and encrypts every stored value with AES-256-GCM. The encryption key is created on your device and never leaves it: on Android it is generated in the Android Keystore, on iPhone it is kept in the Keychain and is not included in device backups, and on desktop it is kept in the operating system keystore (macOS Keychain, Windows Credential Manager, Linux Secret Service); if no keystore is available, a key file in your user profile folder is used instead, which other programs running under your user account could read. Your device's own protections (screen lock, device encryption) apply as well. On Android the app switches off Android's cloud backup and device-to-device transfer of its data. On iPhone, an iCloud or computer backup may contain the app's stored values, but only in encrypted form without the key. If the stored data can no longer be decrypted (for example after restoring to another device), the app tells you and offers to delete it.
 
@@ -62,7 +63,7 @@ The one-time purchase is processed by Google Play (Android) or Apple App Store (
 
 ## 7. Retention
 
-- Data stored by the app stays on your device until you delete it (history: until you clear it or switch history off; everything: until you uninstall the app).
+- Data stored by the app stays on your device until you delete it (remembered values: until you delete them or switch remembering off; history: until you clear it or switch history off; everything: until you uninstall the app).
 - Retention of data processed by Google and Apple is governed by their notices. We do not hold it.
 - E-mails to info@mazlusek.com are kept only as long as needed to handle your request.
 
