@@ -71,7 +71,7 @@ L = {
   title="Mazlušek s.r.o. – IT outsourcing a softwarová architektura",
   desc="Mazlušek s.r.o. – IT outsourcing a softwarová architektura. Backend v Javě a Kotlinu, mikroslužby, Kubernetes, AI integrace. Spolupráce na dálku, B2B.",
   nav=[("services","Služby"),("experience","Reference"),("code","Ukázky kódu"),("career","Kariéra"),("tech","Technologie"),("contact","Kontakt")],
-  nav_privacy="Ochrana soukromí", menu="Menu", skip="Přeskočit na obsah",
+  nav_privacy="Ochrana soukromí", plugin="/plugin/", menu="Menu", skip="Přeskočit na obsah",
   eyebrow="IT outsourcing &amp; softwarová architektura",
   h1='Architektura a backend, <span class="grad">které obstojí v provozu</span>',
   lead="Mazlušek s.r.o. dodává seniorní softwarovou architekturu a hands-on vývoj pro banky, státní správu i technologické firmy. Java a Kotlin backend, mikroslužby, Kubernetes a AI integrace – na dálku a na bázi B2B kontraktu.",
@@ -134,7 +134,7 @@ L = {
   title="Mazlušek s.r.o. – IT outsourcing and software architecture",
   desc="Mazlušek s.r.o. – IT outsourcing and software architecture. Java and Kotlin backend, microservices, Kubernetes, AI integration. Remote, B2B contracts.",
   nav=[("services","Services"),("experience","References"),("code","Code samples"),("career","Career"),("tech","Technology"),("contact","Contact")],
-  nav_privacy="Privacy", menu="Menu", skip="Skip to content",
+  nav_privacy="Privacy", plugin="/en/plugin/", menu="Menu", skip="Skip to content",
   eyebrow="IT outsourcing &amp; software architecture",
   h1='Architecture and backend <span class="grad">built to last in production</span>',
   lead="Mazlušek s.r.o. delivers senior software architecture and hands-on engineering for banks, public agencies and technology companies. Java and Kotlin backend, microservices, Kubernetes and AI integration – remote and on a B2B contract basis.",
@@ -226,7 +226,7 @@ LOGO_SYMBOL = ('<svg width="0" height="0" style="position:absolute" aria-hidden=
 
 def footer(c):
     return (f'<footer class="site-footer"><div class="wrap"><p>{c["foot"]}</p><p class="muted">{c["foot_reg"]}</p>'
-            f'<p><a href="{c["pol"]}">{c["nav_privacy"]}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></footer></body></html>\n')
+            f'<p><a href="{c["plugin"]}">Free Pascal</a> · <a href="{c["pol"]}">{c["nav_privacy"]}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></footer></body></html>\n')
 
 def pills(tags, cls="pill"):
     return "".join(f'<li class="{cls} c{i % 6}">{t}</li>' for i, t in enumerate(tags))
@@ -427,6 +427,46 @@ def license_page(c):
     h += f'<main id="main"><section class="page-hero"><div class="wrap"><h1>{html.escape(title)}</h1></div></section><section class="sec light"><div class="wrap prose">'
     return h + "".join(parts) + "</div></section></main>" + footer(c)
 
+PLUGIN_BUG_EMAIL = "damek@mazlusek.com"
+
+PLUGIN = {
+ "cs": dict(
+  title="Free Pascal – plugin pro IntelliJ Platform",
+  desc="Plugin pro IntelliJ Platform pro Free Pascal, Lazarus a Delphi (Object Pascal). Zdarma, beta verze 0.1.2.",
+  lead="Plugin pro IntelliJ Platform, který přináší do IDE od JetBrains podporu jazyka Free Pascal, Lazarus a Delphi (Object Pascal).",
+  facts=[("Název","Free Pascal"), ("Identifikátor pluginu","com.mazlusek.freepascal"), ("Verze","0.1.2 (beta)"), ("Cena","zdarma")],
+  feat_h="Co plugin umí",
+  feats=["editor", "navigace v kódu", "kompilace přes dcc a fpc", "návrhář formulářů", "ladicí program (debugger)"],
+  lic_h="Licence",
+  lic_p="Plugin je zdarma pod freeware licencí společnosti Mazlušek s.r.o. Není open source.",
+  lic_a="Plný text licence",
+  bug_h="Chyby a připomínky",
+  bug_p=f"Chyby a připomínky zatím posílejte e-mailem na {PLUGIN_BUG_EMAIL}. Veřejný systém pro hlášení chyb zatím není."),
+ "en": dict(
+  title="Free Pascal – plugin for the IntelliJ Platform",
+  desc="IntelliJ Platform plugin for Free Pascal, Lazarus and Delphi (Object Pascal). Free of charge, beta version 0.1.2.",
+  lead="An IntelliJ Platform plugin that brings Free Pascal, Lazarus and Delphi (Object Pascal) support to JetBrains IDEs.",
+  facts=[("Name","Free Pascal"), ("Plugin ID","com.mazlusek.freepascal"), ("Version","0.1.2 (beta)"), ("Price","free of charge")],
+  feat_h="What the plugin offers",
+  feats=["editor", "code navigation", "compilation through dcc and fpc", "form designer", "debugger"],
+  lic_h="Licence",
+  lic_p="The plugin is free of charge under the freeware licence of Mazlušek s.r.o. It is not open source.",
+  lic_a="Full licence text",
+  bug_h="Bug reports and feedback",
+  bug_p=f"For now, please send bug reports and feedback by e-mail to {PLUGIN_BUG_EMAIL}. There is no public issue tracker yet."),
+}
+
+def plugin_page(c):
+    t = PLUGIN[c["lang"]]
+    cs_path, en_path = "/plugin/", "/en/plugin/"
+    h = head(c, f'{t["title"]} – Mazlušek s.r.o.', t["desc"], cs_path, en_path) + LOGO_SYMBOL + header(c)
+    h += f'<main id="main"><section class="page-hero"><div class="wrap"><h1>{t["title"]}</h1></div></section><section class="sec light"><div class="wrap prose">'
+    h += f'<p>{t["lead"]}</p><ul>' + "".join(f"<li><strong>{a}:</strong> {b}</li>" for a, b in t["facts"]) + "</ul>"
+    h += f'<h2>{t["feat_h"]}</h2><ul>' + "".join(f"<li>{x}</li>" for x in t["feats"]) + "</ul>"
+    h += f'<h2>{t["lic_h"]}</h2><p>{t["lic_p"]} <a href="/free-pascal/license/">{t["lic_a"]}</a>.</p>'
+    h += f'<h2>{t["bug_h"]}</h2><p>{t["bug_p"]}</p>'
+    return h + "</div></section></main>" + footer(c)
+
 def not_found(c):
     h = head(c, "404 – Mazlušek s.r.o.", "404", "/", "/en/", robots="noindex", og=False) + LOGO_SYMBOL + header(c)
     return h + (f'<main id="main"><section class="page-hero"><div class="wrap"><h1>404</h1></div></section><section class="sec light"><div class="wrap prose">'
@@ -449,5 +489,7 @@ write("privacy/bms-script-designer/index.html", privacy(L["cs"], "bms-script-des
 write("en/privacy/bms-script-designer/index.html", privacy(L["en"], "bms-script-designer"))
 write("privacy/kalkulacka-zdravi/index.html", privacy(L["cs"], "kalkulacka-zdravi"))
 write("en/privacy/kalkulacka-zdravi/index.html", privacy(L["en"], "kalkulacka-zdravi"))
+write("plugin/index.html", plugin_page(L["cs"]))
+write("en/plugin/index.html", plugin_page(L["en"]))
 write("free-pascal/license/index.html", license_page(L["en"]))
 write("404.html", not_found(L["cs"]))
