@@ -1,6 +1,6 @@
 # Privacy Policy: Health Calculator (Kalkulacka zdravi)
 
-Last updated: 2026-12-17
+Last updated: 2026-12-20
 
 ## 1. Who we are
 
@@ -26,19 +26,23 @@ The app stores the following in the app's private storage on your device:
 - that you acknowledged the health notice at first launch;
 - your language choice, your default unit system and whether history is switched on;
 - unless you switch it off: the values you typed in most recently (height, weight, age, waist, hip, neck, sex and activity level), so the calculators can prefill them and you do not have to enter them again;
-- only if you switch history on: up to 50 saved results (which calculator, date and time, the numeric result and its category). The measurements you typed in are not part of the saved history.
+- only if you switch history on: up to 50 saved results (which calculator, date and time, the numeric result and its category). The values you typed into calculators are not part of the saved history.
+- only if you add them on the Measurements screen: your measurement history (the date, weight and, optionally, body fat percentage of each record).
+- only if you turn it on in Settings ("Read weight from Apple Health" on iPhone, "Read weight from Health Connect" on Android): the weight and, if available, the body fat percentage that the app reads from Apple Health or Health Connect, and the time of the last import. They are added to your measurement history on your device.
 
-We do not receive, see or copy this data, so we do not process it as a controller; it is under your control on your device. Health-related values you enter are orientation values that stay on your device and are not transmitted by the app. History is off by default. You can delete remembered values at any time in Settings (switch off "Remember entered values" or tap "Delete saved values"), and you can delete history by switching history off or tapping "Clear all" on the History screen, and you remove all app data by uninstalling the app.
+Reading from Apple Health and Health Connect is off by default and happens only after you turn it on in Settings and allow access in the system dialog. The app only reads weight and body fat percentage; it never writes to Apple Health or Health Connect. What it reads is used only inside the app, stays on your device, is not sent to us, to Google, to Apple or to anyone else, and is not passed to the ad software. You can switch the import off in Settings and withdraw access at any time in the system settings (iPhone: Settings > Health > Data Access & Devices > Health Calculator; Android: Settings > Health Connect > App permissions > Health Calculator). Records already imported stay in your measurement history until you delete them. Desktop versions do not read any health data.
+
+We do not receive, see or copy this data, so we do not process it as a controller; it is under your control on your device. Health-related values you enter are orientation values that stay on your device and are not transmitted by the app. History is off by default. You can delete remembered values at any time in Settings (switch off "Remember entered values" or tap "Delete saved values"), and you can delete history by switching history off or tapping "Clear all" on the History screen, and you can delete the measurement history in Settings by tapping "Delete measurement history" (single records can be deleted on the Measurements screen), and you remove all app data by uninstalling the app.
 
 Security note: the app stores this data only on your device, in the app's private storage, and encrypts every stored value with AES-256-GCM. The encryption key is created on your device and never leaves it: on Android it is generated in the Android Keystore, on iPhone it is kept in the Keychain and is not included in device backups, and on desktop it is kept in the operating system keystore (macOS Keychain, Windows Credential Manager, Linux Secret Service); if no keystore is available, a key file in your user profile folder is used instead, which other programs running under your user account could read. Your device's own protections (screen lock, device encryption) apply as well. On Android the app switches off Android's cloud backup and device-to-device transfer of its data. On iPhone, an iCloud or computer backup may contain the app's stored values, but only in encrypted form without the key. If the stored data can no longer be decrypted (for example after restoring to another device), the app tells you and offers to delete it.
 
-Backup file: in Settings you can export your settings and history to an encrypted file and import it again. The file is encrypted with a key derived from a passphrase you choose (at least 12 characters, AES-256-GCM, PBKDF2-HMAC-SHA256). It is saved only where you choose, and we do not receive it. We cannot recover a lost passphrase. If you store the file in a cloud service of your own choice, that service's terms apply.
+Backup file: in Settings you can export your settings, history and measurements to an encrypted file and import it again. The file is encrypted with a key derived from a passphrase you choose (at least 12 characters, AES-256-GCM, PBKDF2-HMAC-SHA256). It is saved only where you choose, and we do not receive it. We cannot recover a lost passphrase. If you store the file in a cloud service of your own choice, that service's terms apply.
 
 ## 4. Ads, consent and purchases
 
 ### Ads
 
-The free version shows a banner ad on the home and settings screens. It is never shown on calculator, result or history screens. Ads are served by Google AdMob using the Google Mobile Ads SDK. When an ad is requested, Google's software on your device may process, for advertising, analytics and fraud prevention, according to Google's own disclosure for this SDK: IP address (which may be used to estimate general location), interactions with ads and the app (for example app launches, taps, video views), diagnostic information (for example crash logs and performance), and device identifiers such as the advertising ID. Data sent by the SDK is encrypted in transit (TLS). The app does not pass any keywords, health values or other information that we hold to the ad SDK. The ad requests are configured with the maximum content rating "G", and not as child-directed.
+The free version shows a banner ad on the home and settings screens. It is never shown on calculator, result, history or measurements screens. Ads are served by Google AdMob using the Google Mobile Ads SDK. When an ad is requested, Google's software on your device may process, for advertising, analytics and fraud prevention, according to Google's own disclosure for this SDK: IP address (which may be used to estimate general location), interactions with ads and the app (for example app launches, taps, video views), diagnostic information (for example crash logs and performance), and device identifiers such as the advertising ID. Data sent by the SDK is encrypted in transit (TLS). The app does not pass any keywords, health values or other information that we hold to the ad SDK. The ad requests are configured with the maximum content rating "G", and not as child-directed.
 
 ### Consent
 
@@ -63,7 +67,7 @@ The one-time purchase is processed by Google Play (Android) or Apple App Store (
 
 ## 7. Retention
 
-- Data stored by the app stays on your device until you delete it (remembered values: until you delete them or switch remembering off; history: until you clear it or switch history off; everything: until you uninstall the app).
+- Data stored by the app stays on your device until you delete it (remembered values: until you delete them or switch remembering off; history: until you clear it or switch history off; measurement history: until you delete the records or the whole history in Settings; everything: until you uninstall the app).
 - Retention of data processed by Google and Apple is governed by their notices. We do not hold it.
 - E-mails to info@mazlusek.com are kept only as long as needed to handle your request.
 

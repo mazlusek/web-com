@@ -1,6 +1,6 @@
 # Zásady ochrany osobních údajů: Kalkulačka zdraví (Health Calculator)
 
-Poslední aktualizace: 2026-12-17
+Poslední aktualizace: 2026-12-20
 
 ## 1. Kdo jsme
 
@@ -27,18 +27,22 @@ Aplikace ukládá do soukromého úložiště aplikace ve vašem zařízení:
 - volbu jazyka, výchozí soustavu jednotek a zda je zapnutá historie;
 - pokud to nevypnete: naposledy zadané hodnoty (výška, hmotnost, věk, obvod pasu, boků a krku, pohlaví a úroveň aktivity), aby je kalkulačky předvyplnily a nemuseli byste je zadávat znovu;
 - pouze pokud historii zapnete: nejvýše 50 uložených výsledků (která kalkulačka, datum a čas, číselný výsledek a jeho kategorie). Zadané míry součástí uložené historie nejsou.
+- pouze pokud je přidáte na obrazovce Měření: historii měření (datum, váhu a případně procento tělesného tuku každého záznamu).
+- pouze pokud to v Nastavení zapnete („Číst váhu z Apple Health“ v iPhonu, „Číst váhu z Health Connect“ v Androidu): váhu a, pokud je k dispozici, procento tělesného tuku, které aplikace přečte z Apple Health nebo Health Connect, a čas posledního načtení. Přidají se do historie měření ve vašem zařízení.
 
-Tato data nepřijímáme, nevidíme je ani je nekopírujeme, takže je jako správce nezpracováváme; jsou ve vašem zařízení pod vaší kontrolou. Zdravotní hodnoty, které zadáte, jsou orientační a zůstávají ve vašem zařízení; aplikace je nepřenáší. Historie je ve výchozím stavu vypnutá. Zapamatované hodnoty smažete kdykoli v Nastavení (vypnutím „Pamatovat zadané hodnoty“ nebo tlačítkem „Smazat uložené hodnoty“). Historii můžete smazat kdykoli vypnutím historie nebo tlačítkem "Smazat vše" na obrazovce Historie a všechna data aplikace odstraníte odinstalací aplikace.
+Čtení z Apple Health a Health Connect je ve výchozím stavu vypnuté a probíhá až poté, co ho v Nastavení zapnete a povolíte přístup v systémovém dialogu. Aplikace čte pouze váhu a procento tělesného tuku; do Apple Health ani Health Connect nikdy nezapisuje. Přečtené hodnoty se používají jen uvnitř aplikace, zůstávají ve vašem zařízení, neposílají se nám, Googlu, Applu ani nikomu jinému a nepředávají se reklamnímu softwaru. Načítání můžete v Nastavení vypnout a přístup kdykoli odvolat v nastavení systému (iPhone: Nastavení > Zdraví > Přístup k datům a zařízení > Kalkulačka zdraví; Android: Nastavení > Health Connect > Oprávnění aplikací > Kalkulačka zdraví). Již načtené záznamy zůstanou v historii měření, dokud je nesmažete. Desktopové verze žádná zdravotní data nečtou.
+
+Tato data nepřijímáme, nevidíme je ani je nekopírujeme, takže je jako správce nezpracováváme; jsou ve vašem zařízení pod vaší kontrolou. Zdravotní hodnoty, které zadáte, jsou orientační a zůstávají ve vašem zařízení; aplikace je nepřenáší. Historie je ve výchozím stavu vypnutá. Zapamatované hodnoty smažete kdykoli v Nastavení (vypnutím „Pamatovat zadané hodnoty“ nebo tlačítkem „Smazat uložené hodnoty“). Historii můžete smazat kdykoli vypnutím historie nebo tlačítkem "Smazat vše" na obrazovce Historie historii měření smažete v Nastavení tlačítkem „Smazat historii měření“ (jednotlivé záznamy smažete na obrazovce Měření) a všechna data aplikace odstraníte odinstalací aplikace.
 
 Poznámka k zabezpečení: aplikace ukládá tato data pouze ve vašem zařízení, v privátním úložišti aplikace, a každou uloženou hodnotu šifruje algoritmem AES-256-GCM. Šifrovací klíč vzniká ve vašem zařízení a nikdy ho neopouští: v Androidu je vygenerován v Android Keystore, v iPhonu je uložen v Keychain a není součástí záloh zařízení, na počítači je uložen v úložišti klíčů operačního systému (macOS Keychain, Správce pověření Windows, Secret Service v Linuxu); pokud takové úložiště není k dispozici, použije se soubor s klíčem ve složce vašeho uživatelského profilu, který by mohly přečíst jiné programy běžící pod vaším uživatelským účtem. Platí i ochrana vašeho zařízení (zámek obrazovky, šifrování zařízení). V Androidu aplikace vypíná cloudovou zálohu Androidu i přenos dat mezi zařízeními. U iPhonu může záloha do iCloudu nebo do počítače obsahovat uložené hodnoty aplikace, ale jen v zašifrované podobě a bez klíče. Pokud se uložená data už nepodaří dešifrovat (například po obnově do jiného zařízení), aplikace vás na to upozorní a nabídne jejich smazání.
 
-Soubor se zálohou: v Nastavení můžete exportovat nastavení a historii do šifrovaného souboru a znovu je importovat. Soubor je šifrován klíčem odvozeným z hesla, které si zvolíte (alespoň 12 znaků, AES-256-GCM, PBKDF2-HMAC-SHA256). Ukládá se jen tam, kam sami určíte, a my ho nezískáváme. Ztracené heslo nedokážeme obnovit. Pokud soubor uložíte do cloudové služby podle vlastního výběru, platí podmínky této služby.
+Soubor se zálohou: v Nastavení můžete exportovat nastavení, historii a měření do šifrovaného souboru a znovu je importovat. Soubor je šifrován klíčem odvozeným z hesla, které si zvolíte (alespoň 12 znaků, AES-256-GCM, PBKDF2-HMAC-SHA256). Ukládá se jen tam, kam sami určíte, a my ho nezískáváme. Ztracené heslo nedokážeme obnovit. Pokud soubor uložíte do cloudové služby podle vlastního výběru, platí podmínky této služby.
 
 ## 4. Reklamy, souhlas a nákup
 
 ### Reklamy
 
-Bezplatná verze zobrazuje bannerovou reklamu na domovské obrazovce a v nastavení. Na obrazovkách kalkulaček, výsledků a historie se nezobrazuje nikdy. Reklamy poskytuje Google AdMob pomocí Google Mobile Ads SDK. Při vyžádání reklamy může software Googlu ve vašem zařízení podle vlastního popisu Googlu pro tento SDK zpracovávat pro účely reklamy, analýzy a prevence podvodů: IP adresu (z níž lze odhadnout přibližnou polohu), interakce s reklamou a aplikací (například spuštění aplikace, klepnutí, zhlédnutí videa), diagnostické informace (například záznamy o pádech a výkon) a identifikátory zařízení, například reklamní ID. Data odesílaná SDK jsou při přenosu šifrována (TLS). Aplikace neposkytuje reklamnímu SDK žádná klíčová slova, zdravotní hodnoty ani jiné informace, které máme. Požadavky na reklamy jsou nastaveny na nejvyšší obsahové hodnocení "G" a nikoli jako zaměřené na děti.
+Bezplatná verze zobrazuje bannerovou reklamu na domovské obrazovce a v nastavení. Na obrazovkách kalkulaček, výsledků, historie a měření se nezobrazuje nikdy. Reklamy poskytuje Google AdMob pomocí Google Mobile Ads SDK. Při vyžádání reklamy může software Googlu ve vašem zařízení podle vlastního popisu Googlu pro tento SDK zpracovávat pro účely reklamy, analýzy a prevence podvodů: IP adresu (z níž lze odhadnout přibližnou polohu), interakce s reklamou a aplikací (například spuštění aplikace, klepnutí, zhlédnutí videa), diagnostické informace (například záznamy o pádech a výkon) a identifikátory zařízení, například reklamní ID. Data odesílaná SDK jsou při přenosu šifrována (TLS). Aplikace neposkytuje reklamnímu SDK žádná klíčová slova, zdravotní hodnoty ani jiné informace, které máme. Požadavky na reklamy jsou nastaveny na nejvyšší obsahové hodnocení "G" a nikoli jako zaměřené na děti.
 
 ### Souhlas
 
@@ -63,7 +67,7 @@ Jednorázový nákup zpracovává Google Play (Android) nebo Apple App Store (iO
 
 ## 7. Doba uchování
 
-- Data uložená aplikací zůstávají ve vašem zařízení, dokud je nesmažete (zapamatované hodnoty: dokud je nesmažete nebo nevypnete pamatování; historie: dokud ji nevymažete nebo nevypnete historii; vše: dokud aplikaci neodinstalujete).
+- Data uložená aplikací zůstávají ve vašem zařízení, dokud je nesmažete (zapamatované hodnoty: dokud je nesmažete nebo nevypnete pamatování; historie: dokud ji nevymažete nebo nevypnete historii; historie měření: dokud záznamy nebo celou historii měření nesmažete v Nastavení; vše: dokud aplikaci neodinstalujete).
 - Dobu uchování dat zpracovávaných Googlem a Applem určují jejich oznámení. My je neuchováváme.
 - E-maily na info@mazlusek.com uchováváme jen po dobu nutnou k vyřízení vaší žádosti.
 
