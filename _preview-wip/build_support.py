@@ -10,7 +10,7 @@ GITHUB = "https://github.com/JanDamek"
 
 APPS = {
     "knihajizd": dict(repo="kniha-jizd-podpora", name={"cs": "Kniha jízd", "en": "Logbook (Kniha jízd)"}),
-    "osvc": dict(repo="kalkulacka-osvc-podpora", name={"cs": "Kalkulačka OSVČ", "en": "Self-employed Calculator (Kalkulačka OSVČ)"}),
+    "osvc": dict(repo="kalkulacka-osvc-podpora", name={"cs": "Evidence podnikatele", "en": "Evidence podnikatele"}),
     "zdravi": dict(repo="kalkulacka-zdravi-podpora", name={"cs": "Kalkulačka zdraví", "en": "Health Calculator (Kalkulačka zdraví)"}),
 }
 
