@@ -428,13 +428,15 @@ def license_page(c):
     return h + "".join(parts) + "</div></section></main>" + footer(c)
 
 PLUGIN_BUG_EMAIL = "damek@mazlusek.com"
+PLUGIN_MARKETPLACE = "https://plugins.jetbrains.com/plugin/37511-free-pascal/versions/beta/1239379"
 
 PLUGIN = {
  "cs": dict(
   title="Free Pascal – plugin pro IntelliJ Platform",
-  desc="Plugin pro IntelliJ Platform pro Free Pascal, Lazarus a Delphi (Object Pascal). Zdarma, beta verze 0.1.2.",
+  desc="Plugin pro IntelliJ Platform pro Free Pascal, Lazarus a Delphi (Object Pascal). Zdarma, beta verze 0.1.3.",
   lead="Plugin pro IntelliJ Platform, který přináší do IDE od JetBrains podporu jazyka Free Pascal, Lazarus a Delphi (Object Pascal).",
-  facts=[("Název","Free Pascal"), ("Identifikátor pluginu","com.mazlusek.freepascal"), ("Verze","0.1.2 (beta)"), ("Cena","zdarma")],
+  facts=[("Název","Free Pascal"), ("Identifikátor pluginu","com.mazlusek.freepascal"), ("Verze","0.1.3 (beta)"), ("Cena","zdarma")],
+  get_h="Stažení", get_a="Free Pascal na JetBrains Marketplace",
   feat_h="Co plugin umí",
   feats=["editor", "navigace v kódu", "kompilace přes dcc a fpc", "návrhář formulářů", "ladicí program (debugger)"],
   lic_h="Licence",
@@ -444,9 +446,10 @@ PLUGIN = {
   bug_p=f"Chyby a připomínky zatím posílejte e-mailem na {PLUGIN_BUG_EMAIL}. Veřejný systém pro hlášení chyb zatím není."),
  "en": dict(
   title="Free Pascal – plugin for the IntelliJ Platform",
-  desc="IntelliJ Platform plugin for Free Pascal, Lazarus and Delphi (Object Pascal). Free of charge, beta version 0.1.2.",
+  desc="IntelliJ Platform plugin for Free Pascal, Lazarus and Delphi (Object Pascal). Free of charge, beta version 0.1.3.",
   lead="An IntelliJ Platform plugin that brings Free Pascal, Lazarus and Delphi (Object Pascal) support to JetBrains IDEs.",
-  facts=[("Name","Free Pascal"), ("Plugin ID","com.mazlusek.freepascal"), ("Version","0.1.2 (beta)"), ("Price","free of charge")],
+  facts=[("Name","Free Pascal"), ("Plugin ID","com.mazlusek.freepascal"), ("Version","0.1.3 (beta)"), ("Price","free of charge")],
+  get_h="Download", get_a="Free Pascal on JetBrains Marketplace",
   feat_h="What the plugin offers",
   feats=["editor", "code navigation", "compilation through dcc and fpc", "form designer", "debugger"],
   lic_h="Licence",
@@ -462,6 +465,7 @@ def plugin_page(c):
     h = head(c, f'{t["title"]} – Mazlušek s.r.o.', t["desc"], cs_path, en_path) + LOGO_SYMBOL + header(c)
     h += f'<main id="main"><section class="page-hero"><div class="wrap"><h1>{t["title"]}</h1></div></section><section class="sec light"><div class="wrap prose">'
     h += f'<p>{t["lead"]}</p><ul>' + "".join(f"<li><strong>{a}:</strong> {b}</li>" for a, b in t["facts"]) + "</ul>"
+    h += f'<h2>{t["get_h"]}</h2><p><a href="{PLUGIN_MARKETPLACE}" rel="noopener">{t["get_a"]}</a></p>'
     h += f'<h2>{t["feat_h"]}</h2><ul>' + "".join(f"<li>{x}</li>" for x in t["feats"]) + "</ul>"
     h += f'<h2>{t["lic_h"]}</h2><p>{t["lic_p"]} <a href="/free-pascal/license/">{t["lic_a"]}</a>.</p>'
     h += f'<h2>{t["bug_h"]}</h2><p>{t["bug_p"]}</p>'
