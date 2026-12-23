@@ -375,6 +375,9 @@ BMS = {
 
 POLICY_DIR = pathlib.Path(__file__).parent / "policies"
 
+def inline_markdown(text):
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text))
+
 def markdown_policy(name, lang):
     lines = (POLICY_DIR / f"{name}-{lang}.md").read_text(encoding="utf-8").splitlines()
     title = lines[0].lstrip("# ").strip()
@@ -382,9 +385,9 @@ def markdown_policy(name, lang):
     def flush():
         nonlocal para, items
         if para:
-            out.append("<p>" + "<br>".join(html.escape(x) for x in para) + "</p>")
+            out.append("<p>" + "<br>".join(inline_markdown(x) for x in para) + "</p>")
         if items:
-            out.append("<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in items) + "</ul>")
+            out.append("<ul>" + "".join(f"<li>{inline_markdown(x)}</li>" for x in items) + "</ul>")
         para, items = [], []
     for line in lines[1:]:
         if line.startswith("### "):

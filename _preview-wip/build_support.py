@@ -11,12 +11,15 @@ GITHUB = "https://github.com/JanDamek"
 APPS = {
     "knihajizd": dict(repo="kniha-jizd-podpora", name={"cs": "Kniha jízd", "en": "Logbook (Kniha jízd)"}),
     "osvc": dict(repo="kalkulacka-osvc-podpora", name={"cs": "Evidence podnikatele", "en": "Evidence podnikatele"}),
-    "zdravi": dict(repo="kalkulacka-zdravi-podpora", name={"cs": "Kalkulačka zdraví", "en": "Health Calculator (Kalkulačka zdraví)"}),
+    "zdravi": dict(repo="kalkulacka-zdravi-podpora", name={"cs": "Kalkulačka zdraví", "en": "Health Calculator (Kalkulačka zdraví)"},
+                   linux=dict(version="0.1.14", file="kalkulackazdravi_0.1.14_amd64.deb",
+                              sha256="98786f9d3e085c916c1b105900fbadd6bf3f2a3c8660e6fcc114be275e48a17e")),
 }
 
 T = {
     "cs": dict(other="English", other_lang="en", h1="Podpora aplikace {n}", sub="Hlášení chyb, dotazy a návody k aplikaci.",
                desc="Podpora aplikace {n} od Mazlušek s.r.o.: hlášení chyb, dotazy a wiki.",
+               dl="Verze pro Linux", dlp="Verze {v} pro počítače s Debianem nebo Ubuntu (64bit).", dlb="Stáhnout pro Linux (Debian/Ubuntu, 64bit)", dlr="Stránka vydání",
                c1="Nahlásit chybu nebo dotaz", p1="Založte nové téma v issue trackeru. Potřebujete k tomu účet na GitHubu.", b1="Otevřít issue tracker",
                c2="Wiki", p2="Návody a odpovědi na časté dotazy.", b2="Otevřít wiki",
                c3="E-mail", p3="Bez účtu na GitHubu nám napište e-mailem.",
@@ -25,6 +28,7 @@ T = {
                reg="Mazlušek s.r.o., sídlo Vršovců 2120/1a, 709 00 Ostrava, IČO 07656980. Zapsána v obchodním rejstříku vedeném Krajským soudem v Ostravě, sp. zn. C 76691."),
     "en": dict(other="Čeština", other_lang="cs", h1="{n} support", sub="Bug reports, questions and guides for the app.",
                desc="Support for {n} by Mazlušek s.r.o.: bug reports, questions and wiki.",
+               dl="Linux version", dlp="Version {v} for computers running Debian or Ubuntu (64-bit).", dlb="Download for Linux (Debian/Ubuntu, 64-bit)", dlr="Release page",
                c1="Report a bug or ask a question", p1="Open a new topic in the issue tracker. A GitHub account is required.", b1="Open issue tracker",
                c2="Wiki", p2="Guides and answers to frequent questions.", b2="Open wiki",
                c3="E-mail", p3="No GitHub account? Write to us by e-mail.",
@@ -43,6 +47,18 @@ def mail_link():
     return f'<!--email_off--><a href="mailto:{EMAIL}">{EMAIL}</a><!--/email_off-->'
 
 
+def linux_download(app, t):
+    """Offers the Linux package of apps that have a published desktop release."""
+    release = app.get("linux")
+    if not release:
+        return ""
+    base = f"{GITHUB}/{app['repo']}/releases"
+    return (f'<div class="card"><h3>{t["dl"]}</h3><p>{t["dlp"].format(v=release["version"])}</p>'
+            f'<p style="margin-top:1rem"><a class="btn btn-primary" href="{base}/download/v{release["version"]}/{release["file"]}" rel="noopener">{t["dlb"]}</a></p>'
+            f'<p style="margin-top:1rem;overflow-wrap:anywhere">SHA-256: <code>{release["sha256"]}</code><br>'
+            f'<a href="{base}/tag/v{release["version"]}" rel="noopener">{t["dlr"]}</a></p></div>')
+
+
 def page(slug, lang):
     app, t = APPS[slug], T[lang]
     n = html.escape(app["name"][lang])
@@ -54,7 +70,7 @@ def page(slug, lang):
     title, desc = f"{t['h1'].format(n=n)} – Mazlušek s.r.o.", t["desc"].format(n=n)
     card = lambda h, p, b="": f'<div class="card"><h3>{h}</h3><p>{p}</p>{b}</div>'
     btn = lambda href, label: f'<p style="margin-top:1rem"><a class="btn btn-primary" href="{href}" rel="noopener">{label}</a></p>'
-    cards = (card(t["c1"], t["p1"], btn(repo + "/issues", t["b1"])) + card(t["c2"], t["p2"], btn(repo + "/wiki", t["b2"]))
+    cards = (linux_download(app, t) + card(t["c1"], t["p1"], btn(repo + "/issues", t["b1"])) + card(t["c2"], t["p2"], btn(repo + "/wiki", t["b2"]))
              + card(t["c3"], t["p3"], f'<p style="margin-top:1rem">{mail_link()}</p>'))
     return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="index,follow">'
