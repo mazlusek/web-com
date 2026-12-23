@@ -288,14 +288,14 @@ def home(c):
 PRIV = {
  "cs": [("Správce","Správcem je Mazlušek s.r.o., IČO 07656980, Vršovců 2120/1a, 709 00 Ostrava, e-mail info@mazlusek.com."),
   ("Co web zpracovává","Tento web je statický. Nepoužívá cookies, analytické ani reklamní nástroje, nemá přihlášení ani formuláře a nesbírá žádné osobní údaje."),
-  ("Provozní logy","Při zobrazení stránky může poskytovatel hostingu (Netlify, Inc.) technicky zpracovat IP adresu a údaje o požadavku v serverových logech za účelem provozu a zabezpečení služby. Mazlušek s.r.o. k těmto logům nemá přístup. Weby podpory aplikací na subdoménách mazlusek.com hostuje Cloudflare, Inc., který může za stejným účelem technicky zpracovat IP adresu a údaje o požadavku."),
+  ("Provozní logy","Při zobrazení stránky může poskytovatel hostingu (Cloudflare, Inc.) technicky zpracovat IP adresu a údaje o požadavku v serverových logech za účelem provozu a zabezpečení služby. Mazlušek s.r.o. k těmto logům nemá přístup. Weby podpory aplikací na subdoménách mazlusek.com hostuje Cloudflare, Inc., který může za stejným účelem technicky zpracovat IP adresu a údaje o požadavku."),
   ("Komunikace e-mailem","Pokud nám napíšete, zpracujeme vaši e-mailovou adresu a obsah zprávy výhradně za účelem vyřízení dotazu a uchováme je po nezbytnou dobu."),
   ("Vaše práva","Máte právo na přístup, opravu, výmaz a omezení zpracování svých údajů a právo podat stížnost u Úřadu pro ochranu osobních údajů (uoou.gov.cz). Uplatnit je můžete na info@mazlusek.com."),
   ("Zásady aplikací","Zásady ochrany soukromí jednotlivých aplikací jsou uvedeny u příslušné aplikace v obchodech Google Play a App Store."),
   ("Účinnost","Platné od 23. 12. 2026.")],
  "en": [("Controller","The controller is Mazlušek s.r.o., company ID 07656980, Vršovců 2120/1a, 709 00 Ostrava, Czech Republic, e-mail info@mazlusek.com."),
   ("What this website processes","This website is static. It uses no cookies, no analytics or advertising tools, has no login or forms and collects no personal data."),
-  ("Server logs","When a page is requested, the hosting provider (Netlify, Inc.) may technically process the IP address and request data in server logs to operate and secure the service. Mazlušek s.r.o. has no access to these logs. The app support sites on mazlusek.com subdomains are hosted by Cloudflare, Inc., which may technically process your IP address and request data for the same purpose."),
+  ("Server logs","When a page is requested, the hosting provider (Cloudflare, Inc.) may technically process the IP address and request data in server logs to operate and secure the service. Mazlušek s.r.o. has no access to these logs. The app support sites on mazlusek.com subdomains are hosted by Cloudflare, Inc., which may technically process your IP address and request data for the same purpose."),
   ("E-mail communication","If you write to us, we process your e-mail address and the content of your message solely to handle your enquiry and keep them for as long as necessary."),
   ("Your rights","You have the right of access, rectification, erasure and restriction of processing, and the right to lodge a complaint with the Czech Office for Personal Data Protection (uoou.gov.cz). Contact us at info@mazlusek.com."),
   ("App policies","The privacy policy of each app is linked on its Google Play and App Store listing."),
@@ -476,10 +476,14 @@ def not_found(c):
     return h + (f'<main id="main"><section class="page-hero"><div class="wrap"><h1>404</h1></div></section><section class="sec light"><div class="wrap prose">'
                 f'<p><a href="/">Mazlušek s.r.o.</a> · <a href="/en/">English</a></p></div></section></main>') + footer(c)
 
+def keep_email_readable(html):
+    """Opts the page body out of Cloudflare e-mail obfuscation, which would require a script to show addresses."""
+    return html.replace("<body>", "<body><!--email_off-->", 1).replace("</body>", "<!--/email_off--></body>", 1)
+
 def write(rel, text):
     p = OUT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8")
+    p.write_text(keep_email_readable(text), encoding="utf-8")
 
 write("index.html", home(L["cs"]))
 write("en/index.html", home(L["en"]))
