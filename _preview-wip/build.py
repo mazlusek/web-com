@@ -431,14 +431,14 @@ def license_page(c):
     return h + "".join(parts) + "</div></section></main>" + footer(c)
 
 PLUGIN_BUG_EMAIL = "damek@mazlusek.com"
-PLUGIN_MARKETPLACE = "https://plugins.jetbrains.com/plugin/37511-free-pascal/versions/beta/1239379"
+PLUGIN_MARKETPLACE = "https://plugins.jetbrains.com/plugin/37511-free-pascal"
 
 PLUGIN = {
  "cs": dict(
   title="Free Pascal – plugin pro IntelliJ Platform",
-  desc="Plugin pro IntelliJ Platform pro Free Pascal, Lazarus a Delphi (Object Pascal). Zdarma, beta verze 0.1.3.",
+  desc="Plugin pro IntelliJ Platform pro Free Pascal, Lazarus a Delphi (Object Pascal). Zdarma, verze 0.1.4.",
   lead="Plugin pro IntelliJ Platform, který přináší do IDE od JetBrains podporu jazyka Free Pascal, Lazarus a Delphi (Object Pascal).",
-  facts=[("Název","Free Pascal"), ("Identifikátor pluginu","com.mazlusek.freepascal"), ("Verze","0.1.3 (beta)"), ("Cena","zdarma")],
+  facts=[("Název","Free Pascal"), ("Identifikátor pluginu","com.mazlusek.freepascal"), ("Verze","0.1.4"), ("Cena","zdarma")],
   get_h="Stažení", get_a="Free Pascal na JetBrains Marketplace",
   feat_h="Co plugin umí",
   feats=["editor", "navigace v kódu", "kompilace přes dcc a fpc", "návrhář formulářů", "ladicí program (debugger)"],
@@ -449,9 +449,9 @@ PLUGIN = {
   bug_p=f"Chyby a připomínky zatím posílejte e-mailem na {PLUGIN_BUG_EMAIL}. Veřejný systém pro hlášení chyb zatím není."),
  "en": dict(
   title="Free Pascal – plugin for the IntelliJ Platform",
-  desc="IntelliJ Platform plugin for Free Pascal, Lazarus and Delphi (Object Pascal). Free of charge, beta version 0.1.3.",
+  desc="IntelliJ Platform plugin for Free Pascal, Lazarus and Delphi (Object Pascal). Free of charge, version 0.1.4.",
   lead="An IntelliJ Platform plugin that brings Free Pascal, Lazarus and Delphi (Object Pascal) support to JetBrains IDEs.",
-  facts=[("Name","Free Pascal"), ("Plugin ID","com.mazlusek.freepascal"), ("Version","0.1.3 (beta)"), ("Price","free of charge")],
+  facts=[("Name","Free Pascal"), ("Plugin ID","com.mazlusek.freepascal"), ("Version","0.1.4"), ("Price","free of charge")],
   get_h="Download", get_a="Free Pascal on JetBrains Marketplace",
   feat_h="What the plugin offers",
   feats=["editor", "code navigation", "compilation through dcc and fpc", "form designer", "debugger"],
