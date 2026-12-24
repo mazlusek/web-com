@@ -4,14 +4,13 @@ import sys, pathlib, shutil, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1])
-EMAIL = "info@mazlusek.com"
 MAIN = "https://mazlusek.com"
 GITHUB = "https://github.com/JanDamek"
 
 APPS = {
-    "knihajizd": dict(repo="kniha-jizd-podpora", name={"cs": "Kniha jízd", "en": "Logbook (Kniha jízd)"}),
-    "osvc": dict(repo="kalkulacka-osvc-podpora", name={"cs": "Evidence podnikatele", "en": "Evidence podnikatele"}),
-    "zdravi": dict(repo="kalkulacka-zdravi-podpora", name={"cs": "Kalkulačka zdraví", "en": "Health Calculator (Kalkulačka zdraví)"},
+    "knihajizd": dict(repo="kniha-jizd-podpora", email="podpora-kniha-jizd@mazlusek.com", name={"cs": "Kniha jízd", "en": "Logbook (Kniha jízd)"}),
+    "osvc": dict(repo="kalkulacka-osvc-podpora", email="podpora-evidence-podnikatele@mazlusek.com", name={"cs": "Evidence podnikatele", "en": "Evidence podnikatele"}),
+    "zdravi": dict(repo="kalkulacka-zdravi-podpora", email="podpora-kalkulacka-zdravi@mazlusek.com", name={"cs": "Kalkulačka zdraví", "en": "Health Calculator (Kalkulačka zdraví)"},
                    linux=dict(version="0.1.14", file="kalkulackazdravi_0.1.14_amd64.deb",
                               sha256="98786f9d3e085c916c1b105900fbadd6bf3f2a3c8660e6fcc114be275e48a17e")),
 }
@@ -42,9 +41,9 @@ LOGO = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true" 
   '<rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M7 23V9l9 9 9-9v14" fill="none" stroke="#0B1020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>')
 
 
-def mail_link():
+def mail_link(email):
     """Keeps Cloudflare from replacing the address with a script-decoded placeholder."""
-    return f'<!--email_off--><a href="mailto:{EMAIL}">{EMAIL}</a><!--/email_off-->'
+    return f'<!--email_off--><a href="mailto:{email}">{email}</a><!--/email_off-->'
 
 
 def linux_download(app, t):
@@ -71,7 +70,7 @@ def page(slug, lang):
     card = lambda h, p, b="": f'<div class="card"><h3>{h}</h3><p>{p}</p>{b}</div>'
     btn = lambda href, label: f'<p style="margin-top:1rem"><a class="btn btn-primary" href="{href}" rel="noopener">{label}</a></p>'
     cards = (linux_download(app, t) + card(t["c1"], t["p1"], btn(repo + "/issues", t["b1"])) + card(t["c2"], t["p2"], btn(repo + "/wiki", t["b2"]))
-             + card(t["c3"], t["p3"], f'<p style="margin-top:1rem">{mail_link()}</p>'))
+             + card(t["c3"], t["p3"], f'<p style="margin-top:1rem">{mail_link(app["email"])}</p>'))
     return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="index,follow">'
             f'<meta name="theme-color" content="#0B1020"><link rel="canonical" href="{own}">'
@@ -88,7 +87,7 @@ def page(slug, lang):
             f'<main id="main"><section class="page-hero"><div class="wrap"><h1>{t["h1"].format(n=n)}</h1><p class="sub">{t["sub"]}</p></div></section>'
             f'<section class="sec light"><div class="wrap"><div class="grid">{cards}</div><p class="muted" style="margin-top:1.5rem">{t["note"]}</p></div></section></main>'
             f'<footer class="site-footer"><div class="wrap"><p>{t["foot"]}</p><p class="muted">{t["reg"]}</p>'
-            f'<p><a href="{priv}">{t["priv"]}</a> · {mail_link()}</p></div></footer></body></html>\n')
+            f'<p><a href="{priv}">{t["priv"]}</a> · {mail_link(app["email"])}</p></div></footer></body></html>\n')
 
 
 def write(slug, rel, text):

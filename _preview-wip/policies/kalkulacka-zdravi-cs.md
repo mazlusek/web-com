@@ -8,7 +8,7 @@ Aplikaci Kalkulačka zdraví (Health Calculator) vydává:
 
 Mazlušek s.r.o., IČO 07656980
 Vršovců 2120/1a, 709 00 Ostrava, Česká republika
-E-mail: info@mazlusek.com
+E-mail: podpora-kalkulacka-zdravi@mazlusek.com
 
 "My" znamená Mazlušek s.r.o. Jsme správcem u zpracování popsaného v bodech 3 a 4, které určujeme my. Google a Apple jsou u svého zpracování samostatnými správci (bod 5).
 
@@ -80,13 +80,13 @@ Jednorázový nákup zpracovává Google Play (Android) nebo Apple App Store (iO
 
 - Data uložená aplikací zůstávají ve vašem zařízení, dokud je nesmažete (zapamatované hodnoty: dokud je nesmažete nebo nevypnete pamatování; historie: dokud ji nevymažete nebo nevypnete historii; historie měření: dokud záznamy nebo celou historii měření nesmažete v Nastavení; vše: v telefonu dokud aplikaci neodinstalujete, na počítači dokud data nesmažete podle bodu 3).
 - Dobu uchování dat zpracovávaných Googlem a Applem určují jejich oznámení. My je neuchováváme.
-- E-maily na info@mazlusek.com uchováváme jen po dobu nutnou k vyřízení vaší žádosti.
+- E-maily na podpora-kalkulacka-zdravi@mazlusek.com uchováváme jen po dobu nutnou k vyřízení vaší žádosti.
 
 ## 8. Vaše práva
 
 Podle GDPR máte právo na přístup, opravu, výmaz, omezení zpracování, přenositelnost a vznést námitku, právo kdykoli odvolat souhlas a právo podat stížnost u dozorového úřadu (v České republice Úřad pro ochranu osobních údajů, uoou.gov.cz).
 
-Jak je uplatnit: protože o uživatelích aplikace nedržíme žádné osobní údaje, většinu práv uplatníte přímo ve svém zařízení (smazání historie, odinstalace, změna souhlasu v nastavení aplikace) nebo u Googlu a Applu (nastavení účtu a reklam a jejich nástroje pro žádosti o soukromí). Můžete také napsat na info@mazlusek.com; odpovíme a nasměrujeme vás správným směrem.
+Jak je uplatnit: protože o uživatelích aplikace nedržíme žádné osobní údaje, většinu práv uplatníte přímo ve svém zařízení (smazání historie, odinstalace, změna souhlasu v nastavení aplikace) nebo u Googlu a Applu (nastavení účtu a reklam a jejich nástroje pro žádosti o soukromí). Můžete také napsat na podpora-kalkulacka-zdravi@mazlusek.com; odpovíme a nasměrujeme vás správným směrem.
 
 ## 9. Děti
 
@@ -102,4 +102,4 @@ Tyto zásady můžeme aktualizovat, například při změně aplikace. Aktuáln�
 
 ## 12. Kontakt
 
-Mazlušek s.r.o., Vršovců 2120/1a, 709 00 Ostrava, Česká republika, info@mazlusek.com
+Mazlušek s.r.o., Vršovců 2120/1a, 709 00 Ostrava, Česká republika, podpora-kalkulacka-zdravi@mazlusek.com

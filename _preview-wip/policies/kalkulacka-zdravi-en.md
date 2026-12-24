@@ -8,7 +8,7 @@ The app Health Calculator (Kalkulacka zdravi) is published by:
 
 Mazlušek s.r.o., company ID (IČO) 07656980
 Vršovců 2120/1a, 709 00 Ostrava, Czech Republic
-E-mail: info@mazlusek.com
+E-mail: podpora-kalkulacka-zdravi@mazlusek.com
 
 In this policy "we" means Mazlušek s.r.o. We are the controller for the processing described in sections 3 and 4 that we determine. Google and Apple act as independent controllers for their own processing (section 5).
 
@@ -80,13 +80,13 @@ The one-time purchase is processed by Google Play (Android) or Apple App Store (
 
 - Data stored by the app stays on your device until you delete it (remembered values: until you delete them or switch remembering off; history: until you clear it or switch history off; measurement history: until you delete the records or the whole history in Settings; everything: on a phone until you uninstall the app, on a computer until you delete it as described in section 3).
 - Retention of data processed by Google and Apple is governed by their notices. We do not hold it.
-- E-mails to info@mazlusek.com are kept only as long as needed to handle your request.
+- E-mails to podpora-kalkulacka-zdravi@mazlusek.com are kept only as long as needed to handle your request.
 
 ## 8. Your rights
 
 Under the GDPR you have the right of access, rectification, erasure, restriction, data portability and objection, the right to withdraw consent at any time, and the right to lodge a complaint with a supervisory authority (in the Czech Republic: Úřad pro ochranu osobních údajů, uoou.gov.cz).
 
-How to use them: because we hold no personal data of app users, most rights are exercised directly on your device (delete history, uninstall, change consent in the app settings) or with Google and Apple (their account and ad settings and privacy request tools). You may also write to info@mazlusek.com and we will answer and point you to the right place.
+How to use them: because we hold no personal data of app users, most rights are exercised directly on your device (delete history, uninstall, change consent in the app settings) or with Google and Apple (their account and ad settings and privacy request tools). You may also write to podpora-kalkulacka-zdravi@mazlusek.com and we will answer and point you to the right place.
 
 ## 9. Children
 
@@ -102,4 +102,4 @@ We may update this policy, for example when the app changes. The current version
 
 ## 12. Contact
 
-Mazlušek s.r.o., Vršovců 2120/1a, 709 00 Ostrava, Czech Republic, info@mazlusek.com
+Mazlušek s.r.o., Vršovců 2120/1a, 709 00 Ostrava, Czech Republic, podpora-kalkulacka-zdravi@mazlusek.com
