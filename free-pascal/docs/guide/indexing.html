@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indexing time and memory - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: Indexing time and memory.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html" aria-current="page">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="indexing-time-and-memory">Indexing time and memory</h1>
+<p>The plugin keeps four file based indexes for Pascal sources (<code>com.mazlusek.freepascal.unitName</code>, <code>symbolName</code>, <code>typeName</code> and <code>ancestorName</code>). They are built by the IDE when a project is opened: every Pascal file is lexed and parsed once for the symbol, type name and ancestor indexes together and once more, for the header only, by the unit name index, without a project file, so the result does not depend on search paths or defines. This page lists what that costs in a running IDE.</p>
+<h2 id="what-was-measured">What was measured</h2>
+<p>A real IDE (IntelliJ IDEA Ultimate 2026.3.1, build 263.8311.190, JetBrains Runtime 25) was started with the plugin, opened a directory with a clean index and waited until the IDE was in smart mode (no indexing running) for three seconds in a row. The measurement needs no display, the IDE runs headless. Every figure is the median of three runs, each with a new empty system directory (a cold start), Linux x86_64, 4 CPUs available to the IDE (so 4 indexing threads), heap limit 4 GB.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tree</th><th scope="col">Commit</th><th scope="col">What was opened</th></tr></thead><tbody><tr><td>Spring4D, whole checkout</td><td><code>3e9710338252a79dc22deff2682a31d5e2c477f1</code></td><td>1036 files, 612 of them Pascal sources (6.5 MB), 150 <code>.dproj</code>, <code>.dpk</code> and <code>.groupproj</code> files</td></tr><tr><td>Spring4D, directory <code>Source</code></td><td><code>3e9710338252a79dc22deff2682a31d5e2c477f1</code></td><td>265 files, 263 of them Pascal sources (3.5 MB), no project file</td></tr><tr><td>Lazarus, whole checkout</td><td><code>3202ecda9765551a367b57f75fbd81f0b773473e</code></td><td>20320 files, 5142 of them Pascal sources (105.8 MB), 706 <code>.lpi</code>, <code>.lpk</code> and <code>.lpg</code> files</td></tr></tbody></table></div>
+<h2 id="results">Results</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Figure</th><th scope="col">Spring4D</th><th scope="col">Spring4D <code>Source</code></th><th scope="col">Lazarus</th></tr></thead><tbody><tr><td>Opening the project (until the open call returns)</td><td>4.8 s</td><td>4.7 s</td><td>4.6 s</td></tr><tr><td>Open until smart mode (run to run)</td><td>80.4 s (75.1 to 91.7)</td><td>80.5 s (74.1 to 85.0)</td><td>146.1 s (142.8 to 149.0)</td></tr><tr><td>Scanning the files, wall clock</td><td>24.3 s</td><td>26.4 s</td><td>31.7 s</td></tr><tr><td>Indexing the files, wall clock</td><td>16.5 s</td><td>16.7 s</td><td>77.5 s (77.0 to 83.4)</td></tr><tr><td>Processor time of all indexes of Pascal files</td><td>21.1 s</td><td>20.0 s</td><td>203.6 s</td></tr><tr><td>of that the four indexes of the plugin</td><td>15.6 s</td><td>14.8 s</td><td>144.5 s</td></tr><tr><td>Heap after a garbage collection (start of the IDE: 75 MB)</td><td>226 MB</td><td>223 MB</td><td>259 MB</td></tr><tr><td>Resident memory of the process at the end</td><td>2.4 GB</td><td>2.3 GB</td><td>2.9 GB</td></tr><tr><td>Peak resident memory of the process</td><td>2.6 GB</td><td>2.3 GB</td><td>3.7 GB</td></tr><tr><td>Loading the project model (<code>DelphiProjectService</code>)</td><td>2.5 s</td><td>0.05 s</td><td>1.5 s</td></tr></tbody></table></div>
+<p>The processor time of the four indexes of the plugin is split almost evenly between the symbol, the type name and the ancestor index (Lazarus: 47.3 s, 48.3 s and 47.0 s; Spring4D: 5.3 s, 4.9 s and 4.8 s) and is small for the unit name index (1.9 s and 0.3 s), because each index parses every file again and the unit name index reads only the header. That is about 28 ms of processor time per Pascal file in Lazarus (0.7 MB of source per second and thread) and 25 ms in Spring4D.</p>
+<h2 id="how-to-read-the-numbers">How to read the numbers</h2>
+<ul><li><strong>Smart mode includes the IDE's own work.</strong> Of the 80 s and 146 s until smart mode, 24 to 32 s are scanning and 16 to 78 s indexing; the rest is work of the IDE around opening a project (shared index checks, virtual file system, other plugins) that was not broken down. The indexing of the Spring4D trees also contains files that are not Pascal sources (for <code>Source</code> 333 of 596: TypeScript, schema, XML and DTD files bundled with the IDE), which is why the wall clock of the 263 files of <code>Source</code> is as long as that of the whole checkout. The plugin's own share is therefore the processor time in the table, divided by the 4 threads for an estimate of the wall clock: about 4 s for Spring4D and about 36 s for Lazarus.</li><li><strong>Memory.</strong> The heap that the plugin and the IDE keep after indexing is small (about 150 to 185 MB more than the empty IDE); the indexes live on disk. The resident size of 2.3 to 3.7 GB is the IDE with all its bundled plugins and the memory that indexing touched, not the plugin alone.</li><li><strong>Search paths.</strong> The indexes are project independent, so search paths and defines do not change their cost. The project model, which reads the project files and their search paths, was loaded in the same IDE: 150 project files in Spring4D and 706 in Lazarus, in 2.5 s and 1.5 s.</li><li><strong>Only the first opening is cold.</strong> A second opening of the same directory reuses the indexes on disk; every figure above is a cold start. Only the Linux x86_64 IDE was measured; macOS (including Apple silicon) was not.</li><li><strong>No display.</strong> The IDE ran headless, so nothing was measured that needs a window (editor, tool windows, form designer).</li></ul>
+<h2 id="result-and-what-follows">Result and what follows</h2>
+<p>A cold open of a 105 MB Lazarus checkout takes about two and a half minutes until the IDE is ready and about 3.7 GB of process memory; Spring4D takes about 80 s. Indexing the 5142 Pascal files costs the plugin about 144 s of processor time. The symbol, type name and ancestor indexes now share one parse of each file (the syntax tree is kept on the file content for the duration of an indexing pass), so the figures above, measured before that change, include three parses per file where one is done now; the index contents are unchanged. The figures have not been re-measured.</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

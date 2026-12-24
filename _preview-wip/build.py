@@ -432,6 +432,7 @@ def license_page(c):
 
 PLUGIN_BUG_EMAIL = "damek@mazlusek.com"
 PLUGIN_MARKETPLACE = "https://plugins.jetbrains.com/plugin/37511-free-pascal"
+PLUGIN_DOCS = "/free-pascal/docs/"
 
 PLUGIN = {
  "cs": dict(
@@ -440,6 +441,7 @@ PLUGIN = {
   lead="Plugin pro IntelliJ Platform, který přináší do IDE od JetBrains podporu jazyka Free Pascal, Lazarus a Delphi (Object Pascal).",
   facts=[("Název","Free Pascal"), ("Identifikátor pluginu","com.mazlusek.freepascal"), ("Verze","0.1.4"), ("Cena","zdarma")],
   get_h="Stažení", get_a="Free Pascal na JetBrains Marketplace",
+  doc_h="Dokumentace", doc_a="Dokumentace pluginu (anglicky)",
   feat_h="Co plugin umí",
   feats=["editor", "navigace v kódu", "kompilace přes dcc a fpc", "návrhář formulářů", "ladicí program (debugger)"],
   lic_h="Licence",
@@ -453,6 +455,7 @@ PLUGIN = {
   lead="An IntelliJ Platform plugin that brings Free Pascal, Lazarus and Delphi (Object Pascal) support to JetBrains IDEs.",
   facts=[("Name","Free Pascal"), ("Plugin ID","com.mazlusek.freepascal"), ("Version","0.1.4"), ("Price","free of charge")],
   get_h="Download", get_a="Free Pascal on JetBrains Marketplace",
+  doc_h="Documentation", doc_a="Plugin documentation",
   feat_h="What the plugin offers",
   feats=["editor", "code navigation", "compilation through dcc and fpc", "form designer", "debugger"],
   lic_h="Licence",
@@ -469,6 +472,7 @@ def plugin_page(c):
     h += f'<main id="main"><section class="page-hero"><div class="wrap"><h1>{t["title"]}</h1></div></section><section class="sec light"><div class="wrap prose">'
     h += f'<p>{t["lead"]}</p><ul>' + "".join(f"<li><strong>{a}:</strong> {b}</li>" for a, b in t["facts"]) + "</ul>"
     h += f'<h2>{t["get_h"]}</h2><p><a href="{PLUGIN_MARKETPLACE}" rel="noopener">{t["get_a"]}</a></p>'
+    h += f'<h2>{t["doc_h"]}</h2><p><a href="{PLUGIN_DOCS}">{t["doc_a"]}</a></p>'
     h += f'<h2>{t["feat_h"]}</h2><ul>' + "".join(f"<li>{x}</li>" for x in t["feats"]) + "</ul>"
     h += f'<h2>{t["lic_h"]}</h2><p>{t["lic_p"]} <a href="/free-pascal/license/">{t["lic_a"]}</a>.</p>'
     h += f'<h2>{t["bug_h"]}</h2><p>{t["bug_p"]}</p>'

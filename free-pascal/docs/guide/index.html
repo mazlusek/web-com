@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Pascal plugin: user guide - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: Free Pascal plugin: user guide.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html" aria-current="page">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="free-pascal-plugin-user-guide">Free Pascal plugin: user guide</h1>
+<p>The Free Pascal plugin adds Object Pascal support (Free Pascal, Lazarus and Delphi sources) to IntelliJ Platform IDEs. It is a proof of concept in active development; read <a href="limitations.html">Limitations</a> to see what is verified and what is not.</p>
+<p>This guide describes version 0.1.4.</p>
+<h2 id="contents">Contents</h2>
+<ol><li><a href="installation.html">Installation</a></li><li><a href="compilers.html">Compiler setup</a>: Free Pascal and Lazarus, Delphi <code>dcc</code> under Wine on macOS and Linux, <code>dcc</code> on Windows, and the <a href="toolchain.html">toolchain wizard</a> that finds or downloads Free Pascal</li><li><a href="projects.html">Working with projects</a>: opening Delphi and Lazarus projects, the project tool window and groups, new project, unit and form wizards, language support</li><li><a href="compiling.html">Compiling</a>: the "Pascal Compile" run configuration, backends, messages, and <a href="build-and-run.html">Build and run</a>: running programs, Makefile targets, memory leak report</li><li><a href="designer.html">Form designer</a>: <code>.lfm</code> and <code>.dfm</code> files</li><li><a href="editing.html">Editing assistance</a>: Complete Code, navigation, refactorings, Optimize Imports, documentation comments and pasdoc, live and postfix templates, automatic <code>end</code> completion</li><li><a href="debugger.html">Debugger</a>: design, what is verified (tried once in a running IDE on an Intel Mac) and what is hard</li><li><a href="mcp.html">MCP server</a>: lets AI tools query the plugin's parser, resolver, inspections and compiler (off until started)</li><li><a href="conversion.html">Delphi to Lazarus conversion</a>: converts a Delphi project, its units and forms, with a report of what Free Pascal cannot do</li><li><a href="corpus-results.html">Corpus results</a>: parse, resolve and inspection numbers measured on Spring4D and the Lazarus sources, and <a href="indexing.html">indexing time and memory</a> in a running IDE</li><li><a href="testing.html">Running unit tests</a>: FPCUnit, DUnit and DUnitX tests from the gutter, with a result tree in the test runner</li><li><a href="packages.html">Lazarus packages</a>: editing <code>.lpk</code> files, building and installing a package with <code>lazbuild</code>, and a design for online package repositories</li><li><a href="limitations.html">Limitations</a>: honest list of gaps and unverified areas</li><li><a href="troubleshooting.html">Troubleshooting and FAQ</a>, including how the plugin relates to other Pascal tooling</li><li><a href="roadmap.html">Roadmap</a>: where the plugin can beat the Lazarus IDE, and where Lazarus stays ahead</li></ol>
+<h2 id="at-a-glance">At a glance</h2>
+<ul><li>Supported file types: <code>.pas</code>, <code>.pp</code>, <code>.dpr</code>, <code>.lpr</code>, <code>.dpk</code>, <code>.inc</code>, <code>.dfm</code>, <code>.lfm</code>.</li><li>Supported project files: <code>.dproj</code>, <code>.dpr</code>, <code>.dpk</code>, <code>.groupproj</code>, <code>.lpi</code>, <code>.lpr</code>, <code>.lpk</code>.</li><li>Compilers (installed by you): Free Pascal <code>fpc</code>; Delphi <code>dcc32</code> and <code>dcc64</code>.</li><li>Requires an IntelliJ Platform IDE of build 263 or newer.</li><li>Licence: <a href="https://mazlusek.com/free-pascal/license/">freeware</a>, free for personal, educational and commercial use. The plugin contains no compiler.</li></ul>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

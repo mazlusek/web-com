@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP server - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: MCP server.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html" aria-current="page">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="mcp-server">MCP server</h1>
+<p>The plugin contains a small <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server. It lets an AI tool (or any MCP client) ask the plugin's own lexer, parser, resolver, inspections and compiler planner about Pascal, Lazarus and Delphi sources. The answers come from the same code the editor uses, not from a text search.</p>
+<p>The server is off by default. Nothing listens until you choose <strong>Tools | Start Free Pascal MCP Server</strong>; the same action stops it.</p>
+<h2 id="starting-it-and-connecting-a-client">Starting it and connecting a client</h2>
+<ol><li>Open a project and choose <strong>Tools | Start Free Pascal MCP Server</strong>.</li><li>A notification shows the URL (default <code>http://127.0.0.1:6591/mcp</code>, another free port when that one is taken) and a token that changes with every start. <strong>Copy Client Configuration</strong> puts a JSON snippet on the clipboard (shown below).</li><li>Give the snippet to the MCP client, as the URL plus the header <code>Authorization: Bearer &lt;token&gt;</code> in the client's server configuration.</li></ol>
+<pre><code>{&quot;mcpServers&quot;: {&quot;free-pascal&quot;: {&quot;type&quot;: &quot;http&quot;, &quot;url&quot;: &quot;http://127.0.0.1:6591/mcp&quot;, &quot;headers&quot;: {&quot;Authorization&quot;: &quot;Bearer &lt;token&gt;&quot;}}}}</code></pre>
+<p>The server serves the folder of the project that started it: every path argument is relative to that folder and a path outside it is refused.</p>
+<h3 id="security">Security</h3>
+<ul><li>It binds to the loopback interface only, never to a network address.</li><li>Every request needs the bearer token; a wrong or missing token is answered with 401.</li><li>Requests with a <code>Host</code> or <code>Origin</code> that is not <code>localhost</code>, <code>127.0.0.1</code> or <code>[::1]</code> are refused with 403, so a web page cannot reach it through DNS rebinding or a cross-site request.</li><li>The <code>compile</code> tool starts the configured compiler on a project of the served folder, so start the server only for projects you trust, exactly as you would only build projects you trust.</li></ul>
+<h2 id="tools">Tools</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Arguments</th><th scope="col">Result</th></tr></thead><tbody><tr><td><code>parse_diagnostics</code></td><td><code>path</code> and/or <code>text</code></td><td>Dialect in force and the syntax errors with line and column</td></tr><tr><td><code>list_declarations</code></td><td><code>path</code> and/or <code>text</code>, <code>filter</code>, <code>limit</code></td><td>Kind, name, position and enclosing declaration of every declaration</td></tr><tr><td><code>resolve_symbol</code></td><td><code>path</code>, <code>line</code>, <code>column</code></td><td>The declaration(s) the name at the position denotes (file, line, column, source line), or the reason it is unresolved; at a declaration the declaration itself</td></tr><tr><td><code>find_usages</code></td><td><code>path</code>, <code>line</code>, <code>column</code>, <code>limit</code></td><td>The declaration and every reference in the folder that is spelled like the name and resolves to it (<code>Self</code> and similar aliases are not counted)</td></tr><tr><td><code>inspect_file</code></td><td><code>path</code> and/or <code>text</code>, <code>inspections</code></td><td>The inspection findings with message, range and quick fixes as text edits</td></tr><tr><td><code>project_info</code></td><td><code>project</code>, <code>configuration</code>, <code>platform</code></td><td>Dialect, kind, units, required packages, search paths, defines, namespaces and output folders; without <code>project</code> the list of projects</td></tr><tr><td><code>compile</code></td><td><code>project</code>, <code>backend</code>, <code>mode</code>, <code>configuration</code>, <code>platform</code>, <code>timeoutSeconds</code></td><td>Runs the compile planner and the compiler (<code>fpc</code> or <code>dcc</code>; mode <code>check</code> by default) and returns the parsed messages and the commands</td></tr></tbody></table></div>
+<p>Lines and columns start at 1. When both <code>path</code> and <code>text</code> are given, the text is analysed as the content of that file (the other files come from disk); with <code>text</code> only, the file is called <code>untitled.pas</code>. Every tool returns its result as JSON text and as <code>structuredContent</code>; a failure the tool understands (unknown file, position outside the file, no compiler configured) is a result with <code>isError: true</code>, a malformed call is a JSON-RPC <code>-32602</code> error.</p>
+<p>The disk analysis is cached and rebuilt when any source file of the folder is added, removed or changed. The inspection ids are the ones of the inspections in the settings: <code>FreePascalUnusedUnit</code>, <code>FreePascalUnusedVariable</code>, <code>FreePascalUnusedField</code>, <code>FreePascalUnresolvedReference</code>, <code>FreePascalDuplicateIdentifier</code>, <code>FreePascalMissingOverride</code>, <code>FreePascalMissingInherited</code>, <code>FreePascalResultNotSet</code>, <code>FreePascalEmptyExcept</code>, <code>FreePascalUnreachableCode</code>, <code>FreePascalLoopVariableAssigned</code>, <code>FreePascalDelphiOnlySyntax</code>, <code>FreePascalUninitializedVariable</code>, <code>FreePascalUnfreedObject</code>, <code>FreePascalDeprecatedSymbol</code> and <code>FreePascalPlatformSymbol</code>. The findings of several inspections are confirmed by the real compilers.</p>
+<h2 id="design">Design</h2>
+<ul><li><code>com.mazlusek.freepascal.mcp</code> is plain Kotlin without any IDE class: the JSON-RPC 2.0 dispatcher (<code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, notifications, error codes), the tool model (the JSON schema and the argument validation come from one list of parameters), the tools, the newline framing for stdio (<code>LineFramer</code>, <code>StdioTransport</code>) and the HTTP transport (<code>HttpTransport</code>, JDK <code>HttpServer</code>). Tools reuse <code>FileInspector</code>, <code>ResolveEngine</code>, <code>ProjectLoader</code>, <code>CompilePlanner</code> and <code>CompilerRunner</code>; the files are read by <code>FileResolveHost</code>, the host that also works without the IDE.</li><li><code>com.mazlusek.freepascal.ide.mcp</code> is the thin IDE part: the project service that owns the server, the Tools action and the notification. It passes the plugin's project set, toolchain and environment to the workspace.</li><li>The protocol revision is negotiated: <code>2025-06-18</code>, <code>2025-03-26</code> and <code>2024-11-05</code> are accepted; an unknown request gets the first. Batches (removed from the protocol in 2025-06-18) and server initiated messages are not supported.</li></ul>
+<h3 id="why-not-the-ide-s-own-mcp-server">Why not the IDE's own MCP server</h3>
+<p>IntelliJ Platform 2026.3 bundles a plugin <code>com.intellij.mcpServer</code> with extension points (<code>mcpToolset</code>, <code>mcpToolsProvider</code>). It was inspected in the platform distribution and not used: it is a separate bundled plugin (not part of <code>com.intellij.modules.platform</code>) that products may leave out and that has its own release cadence (<code>allow-bundled-update</code>), its tools are discovered by reflection over coroutine based <code>McpToolset</code> classes and annotations from libraries bundled with that plugin, and the extension points are not documented as a stable public API. Depending on it would tie this plugin's loading and verification to it for one optional feature. The standalone server needs nothing but the JDK and also works without the IDE, for example from a script that wires the protocol layer to stdin and stdout with <code>StdioTransport</code>.</p>
+<h2 id="verification">Verification</h2>
+<p>A headless check drives the dispatcher with scripted JSON-RPC sessions, the stdio transport with the stream cut into chunks of 1 to 64 bytes, and the HTTP transport over real loopback sockets, and compares every tool with the results of the parser, resolver and inspection checks on Spring4D and the Lazarus LCL. Protocol conformance is checked against the specification text.</p>
+<p>The Tools action, the notification and the server of a running IDE were tried once with the command line mode of the MCP Inspector as the client. The compile tool was verified with <code>fpc</code> only, not with <code>dcc</code>.</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

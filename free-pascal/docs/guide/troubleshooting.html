@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting and FAQ - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: Troubleshooting and FAQ.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html" aria-current="page">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="troubleshooting-and-faq">Troubleshooting and FAQ</h1>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>"Cannot find runner for default (1)" after pressing the Run icon at a Makefile target</strong> The icon and the configuration <code>default (1)</code> came from another plugin's Makefile support. The plugin now takes over the Makefile run icon and creates a <strong>Free Pascal Make</strong> configuration that has its own runner (see <a href="build-and-run.html#running-a-makefile-target">Build and run</a>); delete the old <code>default (1)</code> configuration from Run &gt; Edit Configurations.</p>
+<p><strong>"Compiler '.../Application Support/.../fpc' not found. Stop." when a Makefile target runs</strong> GNU make cannot take a compiler path with a blank in a variable (the Makefile checks it with <code>$(wildcard ...)</code>, which splits at blanks and keeps quotes as part of the name). The plugin now hands such a path to <code>make</code> through a symbolic link below <code>~/.free-pascal-plugin/links</code> and installs into <code>~/.local/share/FreePascal/fpc</code> on macOS; a compiler installed by an earlier version keeps working. Check the link with <code>ls -l ~/.free-pascal-plugin/links</code>.</p>
+<p><strong>"Plugins supporting <code>*.groupproj</code> files found" above a group file</strong> The file had no file type. The plugin registers one for <code>.groupproj</code>, <code>.lpg</code>, <code>.dproj</code>, <code>.lpi</code> and <code>.lpk</code>; if the bar still appears, the plugin is disabled or an older build is installed. Ignore the bar's <strong>Install plugins</strong> button.</p>
+<p><strong>An old "A Free Pascal compiler was found but is not configured" notification stays after the install</strong> It is withdrawn now when a compiler is registered by the install, <strong>Use It</strong>, <strong>Locate...</strong>, the wizard or the settings.</p>
+<p><strong>Set Up Free Pascal Toolchain or Debugger does not open</strong> This is a defect of the beta 0.1.3. Update the plugin to 0.1.4 or newer.</p>
+<p><strong>The Free Pascal compiler is not found</strong> A notification and an editor bar offer <strong>Download and Install</strong>, <strong>Locate...</strong> and <strong>Set Up Free Pascal</strong> (<a href="toolchain.html#missing-compiler">toolchain</a>). If you pressed <strong>Do Not Ask Again</strong>, start the run: it still offers the install, or use <strong>Tools &gt; Set Up Free Pascal Toolchain...</strong>.</p>
+<p><strong>A setting seems to do nothing</strong> Press Apply and run again; the plugin reads settings on every run. A project setting (<strong>Compiler of This Project</strong>) wins over the application setting; <strong>Backend</strong>, the compiler, <code>make</code>, <code>FPCDIR</code> and the debugger can be set in both places. If you changed a compiler in the toolchain wizard while the settings page was open, the page now refreshes; before, pressing OK wrote the old value back.</p>
+<p><strong>"The Free Pascal compiler path is not configured"</strong> Install <code>fpc</code> and put it on <code>PATH</code>, or set the path under <strong>Settings &gt; Languages &amp; Frameworks &gt; Free Pascal &gt; Compilers</strong>. The IDE must be started with a <code>PATH</code> that contains <code>fpc</code>; on macOS an IDE started from the Dock may not see your shell <code>PATH</code>, so set the path explicitly.</p>
+<p><strong>"dcc does not build ... or its path is not configured"</strong> Set the <strong>Delphi directory</strong> or the <code>dcc32</code> and <code>dcc64</code> paths. Only Win32 and Win64 are supported by <code>dcc</code>.</p>
+<p><strong>"Running dcc here needs Wine"</strong> Install Wine and set its path if it is not on <code>PATH</code>.</p>
+<p><strong><code>dcc</code> fails to find the RTL or <code>.cfg</code> paths under Wine</strong> The configuration files hold absolute Windows paths. Create the mapping described in <a href="compilers.html">Compiler setup</a>.</p>
+<p><strong>Unresolved references for library units</strong> Add the library source directories to the <strong>RTL source directories</strong> setting, or open the project that owns them. Check the project's search paths in the <strong>Free Pascal Projects</strong> tool window.</p>
+<p><strong>A conditional branch is greyed out</strong> The defines of the active configuration and the dialect decide. Check the defines of the configuration in the <strong>Free Pascal Projects</strong> tool window and any <code>{$mode}</code> or <code>{$DEFINE}</code> directive of the file.</p>
+<p><strong>Debug says no LLDB debug adapter was found</strong> Open the notification's <strong>Open Debugger Setup</strong> (or <strong>Tools &gt; Set Up Free Pascal Debugger...</strong>): the Debugger page lists what was found and the install commands for your system. Install <code>lldb</code> (the adapter is <code>lldb-dap</code>, or <code>lldb-vscode</code> in older LLVM versions), press <strong>Rescan</strong> (no restart needed) or point <strong>Debug adapter</strong> at the program and press <strong>Check Adapter</strong>; it starts the program and says why it cannot be used, for example a missing shared library.</p>
+<p><strong>Free Pascal reports errors in a Delphi project</strong> Free Pascal does not support all Delphi units; compile that project with <code>dcc</code>, or reduce it to code Free Pascal supports.</p>
+<p><strong>The form designer is disabled</strong> The form file could not be parsed; the message names the problem. Fix the text or restore the file.</p>
+<p><strong>Binary form conversion warnings</strong> They appear next to compiler messages and name the component and property that could not be converted.</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>Is it free?</strong> Yes. It is freeware: free for personal, educational and commercial use under the <a href="https://mazlusek.com/free-pascal/license/">licence of Mazlušek s.r.o.</a> (it is not open source).</p>
+<p><strong>Does it include a compiler?</strong> No. You install Free Pascal, or your own licensed Delphi. The build checks that no compiler binary is inside the plugin archive.</p>
+<p><strong>Does it need Delphi?</strong> No. Free Pascal and Lazarus are enough for Free Pascal sources. Delphi compilers are optional.</p>
+<p><strong>Which IDEs?</strong> IntelliJ Platform IDEs of build 263 or newer. Checked with the Plugin Verifier: IntelliJ IDEA, CLion, PyCharm, WebStorm, GoLand, RubyMine, PhpStorm, Rider, DataGrip, RustRover. Not verifiable: Android Studio, DataSpell, Aqua. See <a href="compatibility.html">compatibility</a>.</p>
+<p><strong>How is it different from other tools?</strong> The plugin aims to bring Object Pascal work, in Delphi and Lazarus flavours, to the IntelliJ Platform on every operating system, including projects that come from Delphi, with project model, navigation, compiler integration and a form designer in one place. Other tools have their own strengths: the Delphi IDE and Lazarus are complete environments with debuggers and component libraries, and other IntelliJ plugins for Pascal and static analysis tools such as SonarDelphi cover parts of the same ground. Use whichever fits your project; the plugin is a complement, not a replacement for a full Delphi or Lazarus installation.</p>
+<p><strong>Does it run my program or debug it?</strong> Yes for Free Pascal and Lazarus programs. The <strong>Free Pascal Program</strong> run configuration builds and runs them (<a href="build-and-run.html">build and run</a>) and debugs them with LLDB or GDB; what was verified and on which systems is on the <a href="debugger.html">debugger page</a>. Programs built by <code>dcc</code> and programs run through Wine cannot be debugged, and the <strong>Pascal Compile</strong> configuration only compiles.</p>
+<p><strong>Where do I report problems?</strong> By e-mail to damek@mazlusek.com. Include the plugin version, the IDE and operating system, the compiler and its version, a small source or project that shows the problem and the exact message.</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

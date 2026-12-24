@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support the project - Free Pascal plugin</title>
+<meta name="description" content="Ways to help the Free Pascal plugin: report problems, send test projects, share.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><a class="brand" href="index.html">Free Pascal plugin</a><nav aria-label="Main"><a href="index.html">Home</a><a href="features.html">Features</a><a href="install.html">Install</a><a href="guide/index.html">Documentation</a><a href="download.html">Download</a><a href="support.html" aria-current="page">Support</a></nav></header>
+<main id="content">
+
+<h1>Support the project</h1>
+<p>The plugin is free. The most useful help costs nothing:</p>
+<ul>
+<li><strong>Report problems</strong> with a small example to <a href="mailto:damek@mazlusek.com">damek@mazlusek.com</a>.</li>
+<li><strong>Send ideas and test projects</strong> to the same address. External code contributions are not accepted.</li>
+<li><strong>Try it on your platform</strong>, especially Delphi under Wine on macOS, and tell us what works.</li>
+<li><strong>Share it</strong> with Pascal developers who work outside Windows.</li>
+</ul>
+<h2>Report a problem</h2>
+<ol>
+<li>Look at the <a href="guide/troubleshooting.html">troubleshooting page</a> first.</li>
+<li>Write to <a href="mailto:damek@mazlusek.com">damek@mazlusek.com</a>. Give the plugin version (<code>0.1.N</code>), the IDE and operating system, the compiler and a small source or project that shows the problem.</li>
+<li>Report security problems to the same address.</li>
+</ol>
+<h2>What is verified</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Area</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>Parsing, preprocessing, project model, resolve, formatting, rename, inspections</td><td>Verified headless against real Delphi and Lazarus source corpora</td></tr>
+<tr><td>Compiler command lines and output parsing</td><td>Verified against real <code>dcc32</code> and <code>dcc64</code> 10.4 under Wine and real <code>fpc</code> 3.2.2 on Linux</td></tr>
+<tr><td>Binary <code>.dfm</code> to <code>.lfm</code> conversion, form and designer models</td><td>Verified headless by round trips</td></tr>
+<tr><td>Debugger core: DAP client, session, adapter discovery, Pascal values</td><td>Verified headless on Linux against a real <code>lldb-vscode</code> 15; the session suite also passed on an Intel Mac with Xcode's <code>lldb-dap</code>; not verified on Apple silicon; on Windows GDB works only partly, headless</td></tr>
+<tr><td>MCP server, Delphi to Lazarus conversion, toolchain wizard</td><td>Verified headless and tried once in a running IDE; the debugger page of the wizard was not tried</td></tr>
+<tr><td>IDE layer: settings, tool windows, designer, run configurations, debugger panels</td><td>Compiled; manual trials by the maintainer on macOS and one pass over the main flows in a running IDE on an Intel Mac found bugs that were fixed; <strong>parts never tried, no automated check in a running IDE</strong></td></tr>
+<tr><td><code>dcc</code> under Wine on macOS</td><td>Verified on an Intel Mac (Wine 11.0); not verified on Apple silicon</td></tr>
+<tr><td>FMX forms, Delphi platforms other than Win32 and Win64</td><td>Out of scope</td></tr>
+</tbody></table></div>
+<p>Details: <a href="guide/limitations.html">limitations</a>.</p>
+<h2>Donations</h2>
+<p>Donations will open soon.</p>
+
+</main>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project. Delphi is a trademark of Embarcadero Technologies, Inc.; IntelliJ is a trademark of JetBrains s.r.o.</p></footer>
+</body>
+</html>

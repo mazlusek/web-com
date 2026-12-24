@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running unit tests - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: Running unit tests.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html" aria-current="page">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="running-unit-tests">Running unit tests</h1>
+<p>The plugin runs FPCUnit, DUnit and DUnitX tests from the editor and shows the results in the platform's test runner: a tree of suites and tests with pass, fail, error and ignored states, durations, failure messages and links to the source. See <a href="#what-is-verified">What is verified</a> for what ran in an IDE.</p>
+<h2 id="from-the-editor">From the editor</h2>
+<ul><li>A <strong>Run icon in the gutter</strong> stands next to every test class (a class that descends from <code>TTestCase</code>, directly or through a base class; the unit decides the framework: a unit that uses <code>TestFramework</code> holds DUnit tests, any other holds FPCUnit tests; DUnitX fixtures are found by their attributes, see <a href="#dunitx">DUnitX</a>) and next to each of its test methods. A test method is a parameterless procedure in the published section, or in a section without a keyword, that is not <code>SetUp</code> or <code>TearDown</code>. Click the icon to run the tests, or open its menu to debug them.</li><li><strong>Run from the caret</strong>: with the caret in a test class or a test method, <strong>Run</strong> and <strong>Debug</strong> (or <code>Ctrl+Shift+F10</code>) offer to run just that class or method.</li><li><strong>A whole suite</strong>: run a test program (a program that uses <code>consoletestrunner</code>) from its context menu, choosing <em>Free Pascal Test</em>, or create a configuration by hand.</li></ul>
+<p>The program that runs the tests is found in the project: a <code>.lpr</code>, <code>.dpr</code> or <code>.pp</code> program that uses a test runner unit (<code>consoletestrunner</code>, <code>fpcunitreport</code>, <code>guitestrunner</code>, <code>testregistry</code> or <code>fpcunit</code>), preferring one that names the unit of the test and one nearest to it in the folder tree. When there is none the configuration is created without a program and asks for one.</p>
+<h2 id="the-run-configuration">The run configuration</h2>
+<p><strong>Run | Edit Configurations | + | Free Pascal Test</strong> has the usual build settings of a Free Pascal program (file to build, compiler, mode, target, arguments, working directory, environment) and a <em>Tests</em> group:</p>
+<ul><li><em>Run</em>: all tests, one class, or one method;</li><li><em>Test class</em> and <em>Test method</em>: for example <code>TCalculatorTests</code> and <code>TestAdd</code>.</li></ul>
+<p>The program is built first, with the compiler backend of the project, then started with the runner arguments of the selection:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Selection</th><th scope="col">Arguments</th></tr></thead><tbody><tr><td>All tests</td><td><code>--all --format=xml --file=&lt;temporary file&gt;</code></td></tr><tr><td>One class</td><td><code>--suite=TCalculatorTests --format=xml --file=&lt;temporary file&gt;</code></td></tr><tr><td>One method</td><td><code>--suite=TCalculatorTests.TestAdd --format=xml --file=&lt;temporary file&gt;</code></td></tr></tbody></table></div>
+<p>Program arguments of the configuration are appended. When the program ends the plugin reads the XML file and shows the results; the tree therefore appears when the run is finished, not test by test. The compiler output and everything the program writes stay in the console and its links to the source keep working.</p>
+<p><strong>Debug</strong> builds the program with debug information and starts it under the debugger with the same selection, but asks the runner for plain text (<code>--format=plain</code>) in the debug console, because the debug session has no test tree.</p>
+<h2 id="the-tree">The tree</h2>
+<p>Suites are the registered test classes, tests are their methods. An assertion that did not hold is shown as a failure, an exception the test did not expect as an error with the exception class and, when the runner reports it, <code>Unit.pas:line</code> as a link; an <code>Ignore</code> is shown as ignored. Double click a class or method in the tree to jump to its declaration.</p>
+<h2 id="dunit">DUnit</h2>
+<p>DUnit tests are found, shown and run like FPCUnit tests: a class that descends from <code>TTestCase</code> in a unit that uses <code>TestFramework</code>, with its parameterless procedures in the published section or in a section without a keyword as tests (<code>SetUp</code> and <code>TearDown</code> are not tests). The gutter icons, the caret actions, the <em>Free Pascal Test</em> configuration (with <em>Test framework</em> set to DUnit by the producers) and debugging work the same way.</p>
+<p>The program that runs the tests is a <code>.dpr</code> or <code>.lpr</code> program that uses <code>TestFramework</code>, <code>TextTestRunner</code>, <code>XMLTestRunner</code> or <code>XMLTestRunner2</code>. The plugin reads the XML of <code>XMLTestRunner2</code> (the XML runner of the DUnit contrib sources): unlike the text runner, which prints a dot per test and lists only failures, it names every test with its result, time and the failure with its address, so the tree can show passed tests. The text runner (<code>TextTestRunner.RunRegisteredTests</code>) works for plain runs and for debugging, where its output stays in the console, but it gives no result tree.</p>
+<p>The stock DUnit runners read no command line, so the test program passes two switches to its runner:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Switch</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>-xml=&lt;file&gt;</code></td><td>the file the XML runner writes; the plugin reads it when the program ends</td></tr><tr><td><code>-test=&lt;Class&gt;</code> or <code>-test=&lt;Class.Method&gt;</code></td><td>the tests to run; a runner that cannot run a subset ignores it</td></tr></tbody></table></div>
+<p>A test program that honours the first switch is a few lines:</p>
+<pre><code>program TestRunner;
+
+{$APPTYPE CONSOLE}
+
+uses
+  SysUtils, TestFramework, XMLTestRunner2, MyTests;
+
+var
+  Index: Integer;
+  XmlFile: string;
+
+begin
+  XmlFile := &#x27;&#x27;;
+  for Index := 1 to ParamCount do
+    if Copy(ParamStr(Index), 1, 5) = &#x27;-xml=&#x27; then
+      XmlFile := Copy(ParamStr(Index), 6, MaxInt);
+  XMLTestRunner2.RunRegisteredTests(XmlFile);
+end.</code></pre>
+<p>When the program ignores <code>-test</code>, it runs every registered test and the plugin shows only the class or method that was selected; the other tests still run. An XML file name left empty makes the XML runner write to the console instead, which the plugin does not read. Debugging starts the program without <code>-xml</code> so that the results stay in the debug console.</p>
+<p>The XML runner reports the address of a failure as text; the plugin links the source line when that text holds a unit file name and a line (<code>Unit.pas:57</code>, <code>line 57, Unit.pas</code> or <code>(Line 57, &quot;Unit.pas&quot;)</code>, which depend on the debug information the program was built with) and shows no link otherwise. A test that was not executed (disabled) is shown as ignored. The results file is read as ISO-8859-1, the encoding the XML runner declares.</p>
+<h2 id="dunitx">DUnitX</h2>
+<p>DUnitX tests are found by their attributes, not by a base class. In a unit that uses <code>DUnitX.TestFramework</code>, a class is a fixture when it carries <code>[TestFixture]</code> or has a method with <code>[Test]</code>, <code>[TestCase(...)]</code> or <code>[TestCaseSource(...)]</code>; its tests are those methods when they are procedures in a <code>public</code> or <code>published</code> section or in a section without a keyword, so fixtures need no <code>published</code> section. <code>[Setup]</code>, <code>[TearDown]</code> and methods without a test attribute are not tests; <code>[Ignore]</code> does not hide a test, the result shows it as ignored. Several attributes in one list (<code>[Test, Category(&#x27;slow&#x27;)]</code>) or in several lists are read. Gutter icons, caret actions, the <em>Free Pascal Test</em> configuration (with <em>Test framework</em> set to DUnitX by the producers) and debugging work as for the other frameworks.</p>
+<p>A fixture is selected by its unit and class name (<code>MyTests.TMyTests</code>), because that is how DUnitX names it. A test with several <code>[TestCase]</code> attributes is one test in the editor and one node per case in the tree (<code>TestSum.Positive</code>, <code>TestSum.Negative</code>, or <code>TestSum(2,3,5)</code> for a case without a name); running the test runs all its cases.</p>
+<p>The program that runs the tests is a <code>.dpr</code> that uses a DUnitX unit. It must hand its command line to <code>TDUnitX.CheckCommandLine</code> and attach the NUnit XML file logger when an XML file is asked for, as the project template of DUnitX does:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>--xmlfile:&lt;file&gt;</code></td><td>the file <code>TDUnitXXMLNUnitFileLogger</code> writes (NUnit 2 XML); the plugin reads it when the program ends</td></tr><tr><td><code>--run:&lt;Unit.Class&gt;</code> or <code>--run:&lt;Unit.Class.Method&gt;</code></td><td>the tests to run; a test selects its cases</td></tr></tbody></table></div>
+<pre><code>program TestRunner;
+
+{$APPTYPE CONSOLE}
+
+uses
+  SysUtils, DUnitX.Loggers.Console, DUnitX.Loggers.XML.NUnit, DUnitX.TestFramework, MyTests;
+
+var
+  Runner: ITestRunner;
+  Results: IRunResults;
+begin
+  TDUnitX.CheckCommandLine;
+  Runner := TDUnitX.CreateRunner;
+  Runner.UseRTTI := True;
+  Runner.AddLogger(TDUnitXConsoleLogger.Create(True));
+  if TDUnitX.Options.XMLOutputFile &lt;&gt; &#x27;&#x27; then
+    Runner.AddLogger(TDUnitXXMLNUnitFileLogger.Create(TDUnitX.Options.XMLOutputFile));
+  Results := Runner.Execute;
+  if not Results.AllPassed then
+    System.ExitCode := 1;
+end.</code></pre>
+<p>The plugin shows the namespace suites (the parts of the unit name), then one suite per fixture, then its tests; the assembly suite is left out. Results that follow <code>--run</code> are shown as they come; a program that ignores <code>--run</code> runs everything and the plugin shows only the selection. The failure message is shown as written; for an error that starts with an exception class (<code>EDivByZero: Division by zero</code>) the class is split off. A link to the source appears when the stack trace names the unit file and the line (<code>Unit.pas:57</code> or <code>(Line 57, &quot;Unit.pas&quot;)</code>), which needs a stack trace provider (JCL, madExcept or EurekaLog) in the program. Debugging starts the program without <code>--xmlfile</code>, so the results stay in the debug console. The results file is read as UTF-8. NUnit 3 output (<code>TDUnitXNUnitFormat.NUnit3</code>) is not read. A fixture registered under an own name (<code>[TestFixture(&#x27;Name&#x27;)]</code>) is still selected by its unit and class name, which DUnitX does not match.</p>
+<h2 id="other-frameworks">Other frameworks</h2>
+<p>The detection of tests, the runner command line and the reading of results are one <code>TestFrameworkSupport</code> per framework. FPCUnit, DUnit and DUnitX are built.</p>
+<h2 id="what-is-verified">What is verified</h2>
+<p>Headless checks cover, without an IDE and without running a program:</p>
+<ul><li>which classes and methods of the <code>fpcunit</code> sample are tests (inheritance through a base class, <code>SetUp</code> and <code>TearDown</code>, methods with parameters, functions, class procedures, unpublished procedures and plain classes);</li><li>the runner command line of every selection and the choice of the test program;</li><li>the reading of stored FPCUnit XML results (pass, failure, error with its place, ignored, nested suites, output around the document, damaged and missing results) and the service messages built from them, compared with <code>.expected</code> files;</li><li>the same for DUnit on the <code>dunit</code> sample: which classes and methods are tests, that a unit decides its framework, the switches of the test program, the choice of the test program, the reading of stored <code>XMLTestRunner2</code> results (pass, failure, error with its place, not executed, nested suites, output around the document, a decimal comma in times, damaged and missing results), the narrowing of the tree to the selected class or method and the service messages, compared with <code>.expected</code> files.</li><li>the same for DUnitX on the <code>dunitx</code> sample: which classes and methods are tests (with and without <code>[TestFixture]</code>, attributes in one list or several, tests outside a <code>published</code> section, private tests, methods without an attribute), that the unit decides the framework, the <code>--run</code> and <code>--xmlfile</code> options, the choice of the test program, the reading of stored NUnit XML results (pass, failure, error with its exception class and place, ignored with its reason, one node per case, nested namespace suites, output around the document, damaged and missing results), the narrowing of the tree to a test and its cases and the service messages, compared with <code>.expected</code> files.</li></ul>
+<p>FPCUnit of Free Pascal 3.2.4 ran once in IntelliJ IDEA on an Intel Mac: gutter markers, running all tests, one class and one method, the result tree and debugging a test. Its results carry no source line of a failure.</p>
+<p>Not verified: the DUnit results of a real run (the stored files follow the source of <code>XMLTestRunner2</code>, not an actual run), the address text of real failures, and the DUnitX results of a real run (the stored files follow the source of the DUnitX NUnit logger).</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

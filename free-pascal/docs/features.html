@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features - Free Pascal plugin</title>
+<meta name="description" content="Features of the Free Pascal plugin for IntelliJ: language support, project model, compilers, form designer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><a class="brand" href="index.html">Free Pascal plugin</a><nav aria-label="Main"><a href="index.html">Home</a><a href="features.html" aria-current="page">Features</a><a href="install.html">Install</a><a href="guide/index.html">Documentation</a><a href="download.html">Download</a><a href="support.html">Support</a></nav></header>
+<main id="content">
+
+<h1>Features</h1>
+<h2>Language support</h2>
+<ul><li>Lexer, parser and PSI for Delphi and Free Pascal: generics, helpers, attributes, operator declarations, inline assembler, language modes.</li>
+<li>Syntax highlighting with a colour settings page, brace matching, commenting, folding, structure view.</li>
+<li>Conditional compilation with dialect-aware predefined symbols and includes; inactive branches are greyed out.</li></ul>
+<figure><a href="images/editor.png"><img src="images/editor.png" alt="IntelliJ IDEA with the unit Inventory.pas open: highlighted Object Pascal code with implementation markers in the gutter and the Structure view listing the types and their members" width="1440" height="866" loading="lazy"></a><figcaption>A Free Pascal unit in the editor, with the Structure view and the gutter icons for implementations and super methods.</figcaption></figure>
+<h2>Navigation and refactoring</h2>
+<ul><li>Resolve, go to declaration, find usages, go to symbol, completion, unit and symbol indexes.</li>
+<li>Keyboard navigation between declaration and implementation, to implementations and to super; a Unit Dependencies view and a form/unit toggle.</li>
+<li>Rename, including type parameters. A formatter that never changes tokens or line breaks.</li>
+<li>Inspections: unused unit, unused variable, unused private field, unresolved reference, duplicate identifier.</li></ul>
+<figure><a href="images/inspection-quick-fix.png"><img src="images/inspection-quick-fix.png" alt="A popup over the uses clause saying that the unit Formatting is not used, with the action Remove unused unit" width="1440" height="775" loading="lazy"></a><figcaption>The unused unit inspection with its quick fix.</figcaption></figure>
+<h2>Editing assistance</h2>
+<ul><li><strong>Extract Method and Change Signature</strong>: the Refactor menu moves selected statements into a new procedure or function with the parameters, result and locals worked out from the code, and changes the parameters, result type and default values of a routine together with its overrides and every call.</li>
+<li><strong>Introduce Variable and Constant, Inline, Safe Delete, Move Unit</strong>: moves an expression into a local variable or constant, inlines local variables and constants, deletes unused declarations safely and moves a unit to another directory with its project entries.</li>
+<li><strong>Add unit to uses</strong>: completion offers symbols of units the file does not use yet and adds the unit to the interface or implementation <code>uses</code> clause, and the quick fix of an unresolved name lists every unit that declares it.</li>
+<li><strong>Optimize Imports</strong>: removes unused units from <code>uses</code> clauses and orders the rest (runtime library, frameworks, project units) for a file, a selection or the whole project, with a preview of the changes.</li>
+<li><strong>Complete Code</strong>: writes the missing method bodies of a class and the fields, getters and setters that its properties name, implements abstract and interface methods, declares a method from its body, declares implementation-only routines in the interface section, writes bodies for declared routines, and creates the handler of an event assignment.</li>
+<li>Documentation comment skeletons and <code>pasdoc</code> generation.</li>
+<li>Live templates for blocks, loops, <code>try</code> constructs, type declarations, properties and file skeletons, and postfix templates such as <code>.if</code>, <code>.nil</code>, <code>.assigned</code> and <code>.try</code>.</li>
+<li>Automatic <code>end</code> completion after <code>begin</code>, <code>try</code>, <code>case</code>, <code>repeat</code>, <code>record</code> and <code>class</code>.</li></ul>
+<h2>Projects</h2>
+<p>Delphi <code>.dproj</code>, <code>.dpr</code>, <code>.dpk</code>, <code>.groupproj</code> and Lazarus <code>.lpi</code>, <code>.lpr</code>, <code>.lpk</code>, <code>.lpg</code>, with MSBuild and Lazarus macro expansion.</p>
+<ul><li>The <strong>Free Pascal Projects</strong> tool window shows project groups (Delphi, Lazarus or a folder) as a tree in build order with dependencies and an active project.</li>
+<li>Edit configurations and build modes, search paths, defines, target, compiler options, required packages and units; changes are written into the project file in place and leave the rest of the file untouched.</li>
+<li>Version information and application icon, and building and installing Lazarus packages with <code>lazbuild</code>.</li>
+<li><strong>File | New</strong> creates Free Pascal, Lazarus and Delphi projects, units and forms and registers them in the project and its main source.</li></ul>
+<figure><a href="images/projects-window.png"><img src="images/projects-window.png" alt="The Free Pascal Projects tool window with a Lazarus project group of three projects and the configuration tab with search paths, include paths and defines" width="1440" height="866" loading="lazy"></a><figcaption>The Free Pascal Projects tool window: a project group and the settings of the selected project.</figcaption></figure>
+<h2>Compilation</h2>
+<ul><li>The <a href="guide/toolchain.html">toolchain wizard</a> finds Free Pascal and Lazarus on this computer or downloads the official Free Pascal release into your own directory, checks it against pinned checksums, runs it and stores it in the settings, per application or per project.</li>
+<li>The <strong>Pascal Compile</strong> run configuration with a Free Pascal backend and a Delphi <code>dcc32</code>/<code>dcc64</code> backend (native on Windows, Wine elsewhere).</li>
+<li>Compiler messages as editor annotations and clickable console links, with quick fixes; a filterable Compiler Messages window.</li>
+<li>A <code>lazbuild</code> backend for Lazarus projects and packages, build events and resource scripts.</li>
+<li>Delphi sources with Free Pascal: <code>{$mode delphi}</code>, built-in binary <code>.dfm</code> to <code>.lfm</code> conversion, empty resources for missing <code>{$R *.res}</code>.</li></ul>
+<h2>Form designer</h2>
+<p>Visual editor for <code>.lfm</code> and <code>.dfm</code>: select, move, resize, delete, edit properties, with undo.</p>
+<figure><a href="images/designer.png"><img src="images/designer.png" alt="The form designer with a warehouse form, the component palette, the component tree and the property table of the selected button" width="1440" height="866" loading="lazy"></a><figcaption>The form designer: palette, form with the selected button, component tree and properties.</figcaption></figure>
+<ul><li>A component palette with pages from a built-in LCL and VCL table and the components registered by the project, with search.</li>
+<li>Install and uninstall <code>.lpk</code> and <code>.dpk</code> component packages in the project.</li>
+<li>A double click on an event in the property inspector creates the handler in the unit, in <code>.lfm</code> and <code>.dfm</code> forms.</li>
+<li>A menu editor for main and popup menus: items, sub-items, separators, order, shortcuts and <code>OnClick</code> handlers.</li>
+<li>Copy, cut, paste and duplicate of components, inherited forms, frames and data modules.</li></ul>
+<h2>Build and run</h2>
+<ul><li>The <strong>Free Pascal Program</strong> run configuration builds and runs programs and libraries with <code>fpc</code>, or through <code>make</code> and a Makefile, with clickable compiler and linker messages and a Run gutter icon.</li>
+<li>The toolchain wizard (Tools menu) finds or downloads the official Free Pascal release and verifies it.</li></ul>
+<h2>Debugger</h2>
+<p>Debugging of Free Pascal and Lazarus programs through LLDB (<code>lldb-dap</code> or <code>lldb-vscode</code>) or GDB: line and exception breakpoints, stepping, frames, variables, watches, evaluate and hover with Pascal value formatting; data breakpoints, a thread list, console input and LCL programs. The core is verified headless against a real LLDB and GDB; the IDE layer was tried once in a running IDE on an Intel Mac (hover was not). See the <a href="guide/debugger.html">debugger page</a>.</p>
+<h2>Unit tests</h2>
+<p>FPCUnit, DUnit and DUnitX tests run from the gutter with a result tree; only FPCUnit was run for real. See <a href="guide/testing.html">running unit tests</a>.</p>
+<h2>MCP server</h2>
+<p>An optional local Model Context Protocol server (off until started, loopback only, bearer token) with tools for diagnostics, declarations, resolve, find usages, inspections, project info and compile. See <a href="guide/mcp.html">MCP server</a>.</p>
+<h2>Delphi to Lazarus</h2>
+<p>Converts a Delphi project (<code>.dproj</code>, <code>.dpr</code>, <code>.dpk</code>) into Lazarus project files with converted forms and mapped unit names, and writes a report of what Free Pascal cannot compile. See <a href="guide/conversion.html">conversion</a>.</p>
+<h2>Verification</h2>
+<p>Headless checks without an IDE cover the parser, project model, resolver, formatter, forms, designer and compiler integration against real source trees and compilers.</p>
+<p><a href="guide/limitations.html">What is not verified or not supported yet</a></p>
+
+</main>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project. Delphi is a trademark of Embarcadero Technologies, Inc.; IntelliJ is a trademark of JetBrains s.r.o.</p></footer>
+</body>
+</html>

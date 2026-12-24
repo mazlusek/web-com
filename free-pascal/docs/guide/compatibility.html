@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDE and dialect compatibility - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: IDE and dialect compatibility.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html" aria-current="page">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="ide-and-dialect-compatibility">IDE and dialect compatibility</h1>
+<h2 id="ides">IDEs</h2>
+<p>The plugin depends on <code>com.intellij.modules.platform</code>, the debugger module (<code>com.intellij.modules.xdebugger</code>), the bundled XML plugin (<code>com.intellij.modules.xml</code>, for the project and group file types) and the test runner module (<code>com.intellij.platform.testRunner</code>). It uses no IDE-specific module and sets no <code>until-build</code>. It needs build 263 or newer. It is compiled with the Kotlin 2.4 language and API level, because the Kotlin runtime bundled with IntelliJ Platform 2026.3.1 is 2.4 and code compiled at 2.5 references a class that runtime lacks.</p>
+<p>Verified means the IntelliJ Plugin Verifier (1.411) reported "Compatible" for the built plugin against that product at version 2026.3.1. It checks binary compatibility and declared dependencies. It does not run the plugin in a live IDE.</p>
+<p>The table below is the run of the release build 0.1.4 (24 December 2026).</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">IDE</th><th scope="col">Code</th><th scope="col">Build</th><th scope="col">Result</th></tr></thead><tbody><tr><td>IntelliJ IDEA</td><td>IU</td><td>263.8311.190</td><td>Verified, compatible</td></tr><tr><td>CLion</td><td>CL</td><td>263.8311.200</td><td>Verified, compatible</td></tr><tr><td>PyCharm</td><td>PY</td><td>263.8311.194</td><td>Verified, compatible</td></tr><tr><td>WebStorm</td><td>WS</td><td>263.8311.213</td><td>Verified, compatible</td></tr><tr><td>GoLand</td><td>GO</td><td>263.8311.214</td><td>Verified, compatible</td></tr><tr><td>RubyMine</td><td>RM</td><td>263.8311.191</td><td>Verified, compatible</td></tr><tr><td>PhpStorm</td><td>PS</td><td>263.8311.189</td><td>Verified, compatible</td></tr><tr><td>Rider</td><td>RD</td><td>263.8311.205</td><td>Verified, compatible</td></tr><tr><td>DataGrip</td><td>DB</td><td>263.8311.197</td><td>Verified, compatible</td></tr><tr><td>RustRover</td><td>RR</td><td>263.7307.313</td><td>Verified, compatible</td></tr><tr><td>IntelliJ IDEA Community</td><td>IC</td><td>-</td><td>Not run: no separate 2026.3.1 product, IntelliJ IDEA is one product since 2025.3</td></tr><tr><td>Android Studio</td><td>AI</td><td>-</td><td>Not run: "Couldn't resolve AndroidStudio download URL for version: '2026.3.1'" (no download available)</td></tr><tr><td>DataSpell</td><td>DS</td><td>-</td><td>Not run: "Couldn't resolve DataSpell download URL for version: '2026.3.1'"</td></tr><tr><td>Aqua</td><td>QA</td><td>-</td><td>Not run: "Couldn't resolve Aqua download URL for version: '2026.3.1'"</td></tr></tbody></table></div>
+<p>The build 0.1.4 is compatible with all the products above with usages of deprecated and experimental API and none of internal API or of API scheduled for removal. Its release zip was installed and tried in IntelliJ IDEA 2026.3.2 on an Intel Mac; the other IDE products were not tried in a running IDE.</p>
+<p>No automated or systematic check of the plugin in a live IDE exists. The maintainer has tried it by hand in one IDE on macOS (Apple silicon), and parts of it were <a href="limitations.html#verified-once-in-a-running-ide">tried once</a> in IntelliJ IDEA 2026.3.2 on an Intel Mac.</p>
+<h2 id="dialects">Dialects</h2>
+<p>The lexer and parser are one grammar for all dialects. The dialect only decides which symbols are predefined, which conditional directives apply and which mode the project file or <code>{$mode}</code> selects. Of the 15 dialect samples the parser is checked against, 13 compile with the real <code>fpc</code> 3.2.2.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dialect</th><th scope="col">Sample coverage</th><th scope="col">Compiled with fpc 3.2.2</th></tr></thead><tbody><tr><td>Delphi (<code>{$mode delphi}</code>)</td><td>units with dotted names, generics</td><td>yes</td></tr><tr><td>FPC (default)</td><td>procedural program</td><td>yes</td></tr><tr><td>ObjFPC</td><td>classes, generics, record helpers, CORBA interfaces, operators</td><td>yes</td></tr><tr><td>Turbo Pascal (<code>{$mode tp}</code>)</td><td>objects, inline assembler</td><td>yes</td></tr><tr><td>MacPas (<code>{$mode macpas}</code>)</td><td>program with <code>{$IFC}</code> conditionals, unit</td><td>yes</td></tr><tr><td>ISO 7185 (<code>{$mode iso}</code>)</td><td>program</td><td>yes</td></tr><tr><td>Objective Pascal (<code>{$modeswitch objectivec1}</code>)</td><td>classes, categories, protocols</td><td>no: fpc on Linux rejects Objective-C, so only the parser accepts them</td></tr><tr><td>ISO 10206 Extended Pascal</td><td>none</td><td>no: only parsed on the FPC test sources, partial</td></tr></tbody></table></div>
+<p>Constructs known not to parse: include fragments and units whose header comes from an include, syntax of the unreleased FPC 3.3.1 (constant generic parameters, statement <code>if</code> expressions, <code>type of</code>, multiline backtick strings, <code>not in</code>), target specific syntax (<code>absolute $B800:0</code>, <code>end align</code>, macro defined records and <code>out</code> used as an identifier) and intentionally broken test sources.</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

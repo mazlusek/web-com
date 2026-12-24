@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compiler setup - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: Compiler setup.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html" aria-current="page">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="compiler-setup">Compiler setup</h1>
+<p>The plugin starts compilers as external processes. It never redistributes them and never contains one. The only compiler it can download is the official Free Pascal release, and only when you ask the <a href="toolchain.html">toolchain wizard</a> to. Configure compilers in <strong>Settings &gt; Languages &amp; Frameworks &gt; Free Pascal</strong>, group <strong>Compilers</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Backend</td><td>Automatic, Delphi compiler (dcc), Free Pascal (fpc) or Lazarus (lazbuild). Automatic uses <code>lazbuild</code>, when it is found, for a Lazarus package and for a Lazarus project that requires the LCL, Free Pascal for other Free Pascal and Lazarus projects, dcc for Delphi projects when a matching <code>dcc</code> is found, otherwise Free Pascal.</td></tr><tr><td>Delphi compiler dcc32 / dcc64</td><td>Paths of the compilers. Empty means <code>bin/dcc32.exe</code> and <code>bin/dcc64.exe</code> below the Delphi directory.</td></tr><tr><td>Wine</td><td>Runs <code>dcc</code> outside Windows. Empty means <code>wine</code> found on <code>PATH</code>.</td></tr><tr><td>Wine prefix</td><td>Value of <code>WINEPREFIX</code>. Empty keeps the Wine default.</td></tr><tr><td>Free Pascal compiler</td><td>Path of <code>fpc</code>. Empty means <code>fpc</code> found on <code>PATH</code>.</td></tr><tr><td>lazbuild</td><td>Path of <code>lazbuild</code>, used by the Lazarus (lazbuild) backend. Empty means <code>lazbuild</code> in the Lazarus directory, else on <code>PATH</code>. A project can set its own.</td></tr><tr><td>Rebuild everything with lazbuild</td><td>Adds <code>-B -r</code> so every unit is recompiled, including the required packages such as the LCL; needed when they were compiled by another compiler version. A project can switch it on for itself.</td></tr><tr><td>fpc configuration</td><td>A configuration file passed as <code>@file</code>. Empty uses the default <code>fpc.cfg</code>.</td></tr><tr><td>FPCDIR</td><td>Value of the <code>FPCDIR</code> environment variable the compiler is started with. Empty leaves it unset.</td></tr><tr><td>Free Pascal unit paths</td><td>Directories passed as <code>-Fu</code>, separated by semicolons; needed only when <code>fpc.cfg</code> does not name the units.</td></tr><tr><td>Extra fpc arguments</td><td>Added to every <code>fpc</code> command line.</td></tr><tr><td>Form converter</td><td>Optional external command with <code>{in}</code> and <code>{out}</code> that turns a binary form into text. Empty uses the converter built into the plugin.</td></tr></tbody></table></div>
+<p>The same page holds the <strong>Delphi directory</strong> (the value of <code>$(BDS)</code> in <code>.dproj</code> files), the <strong>Lazarus directory</strong> (<code>$(LazarusDir)</code> in <code>.lpi</code> and <code>.lpk</code> files), the <strong>Free Pascal sources</strong> (<code>$(FPCSrcDir)</code>) and the <strong>RTL source directories</strong> searched for include files, separated by semicolons.</p>
+<h2 id="free-pascal-and-lazarus">Free Pascal and Lazarus</h2>
+<ol><li>Or let the <a href="toolchain.html">toolchain wizard</a> (<strong>Tools &gt; Set Up Free Pascal Toolchain...</strong>) find, download and set up Free Pascal for you.</li><li>Install Free Pascal from <a href="https://www.freepascal.org/">https://www.freepascal.org/</a> or through your package manager, or install Lazarus from <a href="https://www.lazarus-ide.org/">https://www.lazarus-ide.org/</a>, which includes the compiler and the Lazarus component sources.</li><li>Make sure <code>fpc</code> is on <code>PATH</code>, or set <strong>Free Pascal compiler</strong> to its full path.</li><li>For Lazarus projects set the <strong>Lazarus directory</strong> so macros such as <code>$(LazarusDir)</code> in <code>.lpi</code> and <code>.lpk</code> files resolve and packages from Lazarus are found. Set <strong>Free Pascal sources</strong> if your projects use <code>$(FPCSrcDir)</code>.</li><li>If <code>fpc</code> needs a configuration file other than the default, set <strong>fpc configuration</strong>.</li></ol>
+<p>Free Pascal compiles Delphi sources in <code>{$mode delphi}</code>. It does not accept every Delphi project: units that depend on VCL, FMX or Delphi-only libraries fail to compile; see <a href="limitations.html">Limitations</a>.</p>
+<h2 id="lazarus-with-lazbuild">Lazarus with <code>lazbuild</code></h2>
+<p>The <strong>Lazarus (lazbuild)</strong> backend builds <code>.lpi</code> projects and <code>.lpk</code> packages with Lazarus's own build tool, which resolves the required packages and build modes the way the Lazarus IDE does. The automatic choice uses it for a package and for a project that requires the LCL when <code>lazbuild</code> is found; any project can choose it in <strong>Settings &gt; Languages &amp; Frameworks &gt; Free Pascal &gt; Compiler of This Project</strong> (or application wide in the <strong>Compilers</strong> group). The direct <code>fpc</code> backend is the fallback: when <code>lazbuild</code> is not found, the project is not a Lazarus project, or only a check without linking is asked for, the build runs with <code>fpc</code> and the build messages say why <code>lazbuild</code> was not used.</p>
+<ol><li>Install Lazarus, which includes <code>lazbuild</code>, and set the <strong>Lazarus directory</strong> or the <strong>lazbuild</strong> path (the toolchain wizard fills both when it finds a Lazarus installation).</li><li>For another project without the LCL, choose <strong>Lazarus (lazbuild)</strong> as its backend.</li><li>If the build stops with <code>Can&#x27;t find unit</code> for a unit of the LCL, the LCL of the installation was compiled by another compiler version; switch on <strong>Rebuild everything with lazbuild</strong> once.</li></ol>
+<h2 id="delphi-dcc-natively-on-windows">Delphi <code>dcc</code> natively on Windows</h2>
+<ol><li>Install Delphi (your own licence) and note the installation root, for example <code>C:\Program Files (x86)\Embarcadero\Studio\21.0</code>.</li><li>Set <strong>Delphi directory</strong> to that root. The plugin looks for <code>bin\dcc32.exe</code> and <code>bin\dcc64.exe</code> there; set the two compiler paths explicitly if your layout differs.</li><li>Leave Wine empty. On Windows the plugin runs the compiler directly.</li></ol>
+<p>The compiler configuration files (<code>dcc32.cfg</code>, <code>dcc64.cfg</code>) next to the compiler are used by <code>dcc</code> itself.</p>
+<h2 id="delphi-dcc-under-wine-on-macos-and-linux">Delphi <code>dcc</code> under Wine on macOS and Linux</h2>
+<p>The Delphi command line compilers are Windows programs. The plugin runs them through Wine and converts host paths to Windows paths on drive <code>Z:</code>. You need your own licensed Delphi installation; copying the compiler files out of a Windows installation to the Wine side is your responsibility under your licence. The plugin does not provide them.</p>
+<ol><li>Install Wine (<code>wine</code> on <code>PATH</code>, or set the <strong>Wine</strong> path).</li><li>Make the Delphi installation reachable: the compiler, its DLLs (for example <code>dcc32270.dll</code>, <code>rlink32.dll</code>), <code>cgrc.exe</code>, <code>brcc32.exe</code>, the configuration files and the RTL <code>lib</code> directories keep the layout of a real installation (<code>bin</code>, <code>lib/win32/release</code>, <code>lib/win64/release</code>, optionally <code>source/rtl</code>).</li><li>The <code>.cfg</code> files contain absolute Windows paths. Map the installation root to the path they expect, for example with a symbolic link inside the Wine prefix from <code>c:\program files (x86)\embarcadero\studio\21.0</code> to your directory.</li><li>Set <strong>Delphi directory</strong> to the installation root and, if wanted, a dedicated <strong>Wine prefix</strong>.</li><li>Start a compile; the plugin sets <code>BDS</code> and <code>WINEDEBUG=-all</code> for the process.</li></ol>
+<p>Only Win32 and Win64 targets are built with <code>dcc32</code> and <code>dcc64</code>. This setup has been verified against Delphi 10.4 compilers under Wine on Linux and under Wine 11.0 (the Gcenx <code>Wine Stable</code> build for Intel macOS, unpacked from its archive without installing it) on macOS 26.1 on an Intel Mac: <code>dcc32</code> and <code>dcc64</code> of Delphi 10.4.2 compile console programs and the plugin's real compile samples, and the result runs under the same Wine. Apple silicon was not tried. Wine on macOS prints Vulkan and Metal device lines (<code>mvk-info</code>) to the output even with <code>WINEDEBUG=-all</code>; the problem parser ignores them. Set <code>WINEDLLOVERRIDES=mscoree,mshtml=</code> when a fresh prefix is created to avoid the Mono and Gecko download prompts.</p>
+<h2 id="checking-the-setup">Checking the setup</h2>
+<p>Compile a small program in the IDE and read the messages (<a href="compiling.html">compiling</a>).</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

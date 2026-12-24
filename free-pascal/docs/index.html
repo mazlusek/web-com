@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Pascal plugin for IntelliJ - Object Pascal on macOS, Linux and Windows</title>
+<meta name="description" content="A free IntelliJ plugin for Free Pascal, Lazarus and Delphi sources with Free Pascal and Delphi compiler integration and a form designer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><a class="brand" href="index.html">Free Pascal plugin</a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="features.html">Features</a><a href="install.html">Install</a><a href="guide/index.html">Documentation</a><a href="download.html">Download</a><a href="support.html">Support</a></nav></header>
+<main id="content">
+
+<section class="hero">
+<h1>Object Pascal in the IDE you already use</h1>
+<p class="lead">A free IntelliJ plugin for Free Pascal, Lazarus and Delphi sources. Edit, navigate, compile and design forms on macOS, Linux or Windows.</p>
+<p><a class="button" href="download.html">Download</a><a class="button secondary" href="guide/index.html">Read the guide</a></p>
+<p>Version 0.1.4 is on <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">JetBrains Marketplace</a>.</p>
+<figure><a href="images/designer.png"><img src="images/designer.png" alt="The form designer with a warehouse form, the component palette, the component tree and the property table of the selected button" width="1440" height="866" loading="lazy"></a><figcaption>The form designer: palette, form with the selected button, component tree and properties.</figcaption></figure>
+</section>
+<section aria-labelledby="why"><h2 id="why">Why this plugin</h2>
+<p>Delphi has no IDE for macOS, and Lazarus is not everybody's editor. If your team already works in IntelliJ Platform IDEs, or you want one tool for projects that come from Delphi and from Lazarus, this plugin brings Object Pascal to it: a real parser and project model instead of a text editor with highlighting, and compiler integration instead of a terminal.</p>
+<div class="notice"><p><strong>Early proof of concept.</strong> The language, project and compiler layers are verified against real sources and real compilers. The IDE layer is verified by compiling it, by the maintainer's manual trials in a real IDE on macOS and by one pass over its main flows in a running IDE on an Intel Mac; there is no automated check in a running IDE, and parts of it were never tried. See the <a href="guide/limitations.html">honest list of limitations</a>.</p></div>
+</section>
+<section aria-labelledby="highlights"><h2 id="highlights">Highlights</h2>
+<div class="grid">
+<div class="card"><h3>Understands your code</h3><p>Parser for Delphi and Free Pascal syntax, conditional compilation with greyed-out inactive code, resolve, find usages, completion and inspections.</p></div>
+<div class="card"><h3>Reads your projects</h3><p>Opens <code>.dproj</code>, <code>.dpr</code>, <code>.dpk</code>, <code>.groupproj</code>, <code>.lpi</code>, <code>.lpr</code> and <code>.lpk</code> with search paths, defines and macros.</p></div>
+<div class="card"><h3>Delphi on macOS via Wine and Free Pascal</h3><p>Run the Delphi command line compiler you own under Wine, or compile with Free Pascal, which also handles Delphi sources in <code>{$mode delphi}</code> and converts binary forms for you.</p></div>
+<div class="card"><h3>Form designer</h3><p>Edit <code>.lfm</code> and <code>.dfm</code> forms visually next to the text editor: palette, installable component packages, move, resize, edit properties, event handlers by double click.</p></div>
+<div class="card"><h3>Build, run and debug</h3><p>Build and run Free Pascal programs with <code>fpc</code> or <code>make</code>, set up the toolchain with a wizard, and debug with LLDB or GDB (tried once in a running IDE on an Intel Mac).</p></div>
+<div class="card"><h3>For AI tools and for migration</h3><p>A local MCP server that exposes the parser, resolver and compiler, and a converter from Delphi projects to Lazarus projects.</p></div>
+<div class="card"><h3>Free to use</h3><p><a href="https://mazlusek.com/free-pascal/license/">Freeware licence</a> of Mazlušek s.r.o. The plugin never contains a compiler; the build checks it.</p></div>
+</div>
+<figure><a href="images/editor.png"><img src="images/editor.png" alt="IntelliJ IDEA with the unit Inventory.pas open: highlighted Object Pascal code with implementation markers in the gutter and the Structure view listing the types and their members" width="1440" height="866" loading="lazy"></a><figcaption>A Free Pascal unit in the editor, with the Structure view and the gutter icons for implementations and super methods.</figcaption></figure>
+</section>
+
+</main>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project. Delphi is a trademark of Embarcadero Technologies, Inc.; IntelliJ is a trademark of JetBrains s.r.o.</p></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazarus packages - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: Lazarus packages.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html" aria-current="page">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="lazarus-packages">Lazarus packages</h1>
+<p>A Lazarus package (<code>.lpk</code>) is a project file like the others: select it in the <strong>Free Pascal Projects</strong> tool window to edit it. The <strong>Files</strong> tab lists the units of the package and the <strong>Required Packages</strong> tab lists the packages it depends on. Adding or removing an entry changes only that entry in the file; comments, indentation, line endings and every setting the editor does not show stay as they were.</p>
+<h2 id="build-and-install">Build and install</h2>
+<p>With a package selected, the toolbar of the project list has two actions. Both need <code>lazbuild</code>; its path is found in the Lazarus directory or on <code>PATH</code> and can be set in <strong>Settings | Languages &amp; Frameworks | Free Pascal</strong>. Without it, the action shows a message that says so and does not fall back to <code>fpc</code>, because a package that needs other packages is resolved by <code>lazbuild</code>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Action</th><th scope="col">What runs</th></tr></thead><tbody><tr><td>Build Package</td><td><code>lazbuild &lt;package&gt;.lpk</code>, with the rebuild and compiler settings of the Lazarus (lazbuild) backend</td></tr><tr><td>Install Package</td><td><code>lazbuild --add-package-link &lt;package&gt;.lpk</code>, then <code>lazbuild --add-package &lt;package name&gt;</code></td></tr></tbody></table></div>
+<p><code>--add-package-link</code> records the package in the user's package links so that Lazarus and <code>lazbuild</code> find it by name; <code>--add-package</code> adds it to the packages installed in the Lazarus IDE. The installed package takes effect when the Lazarus IDE is rebuilt, which is not part of these actions. The messages of the run appear in the Build tool window.</p>
+<p>Build Package and Install Package were run with Lazarus 4.8 on an Intel Mac; rebuilding the Lazarus IDE with the installed package and other operating systems are not verified.</p>
+<h2 id="design-installing-from-an-online-package-repository">Design: installing from an online package repository</h2>
+<p>The Online Package Manager (OPM) of Lazarus downloads packages from a repository into the Lazarus configuration directory. Support for it would be a separate step on top of the actions above, with these parts:</p>
+<ol><li><strong>Catalog.</strong> A read-only client fetches the repository's package list (a JSON document), caches it on disk and shows name, version, description and the packages each entry requires. Network access happens only when the user opens the catalog or asks to refresh it.</li><li><strong>Download.</strong> A chosen package is downloaded as an archive, its checksum is compared with the catalog, and it is unpacked into a directory of its own below the IDE system directory. Nothing is unpacked outside that directory, and an existing installation is replaced only after a confirmation.</li><li><strong>Dependencies.</strong> The required packages of the downloaded <code>.lpk</code> are read with the existing package reader; those that are neither installed nor registered are offered from the catalog first, in dependency order.</li><li><strong>Registration and install.</strong> The unpacked <code>.lpk</code> is then handled by the existing <strong>Build Package</strong> and <strong>Install Package</strong> actions, so the compile messages, the missing <code>lazbuild</code> message and the link registration need no second implementation.</li><li><strong>Settings.</strong> The repository address is a setting with the public repository as its default; an empty value turns the feature off.</li></ol>
+<p>Open questions to settle before building it: the exact format and download address of the catalog, how the repository signs or checksums its archives, and whether packages that need the Lazarus IDE rebuilt should be installed at all from inside another IDE.</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

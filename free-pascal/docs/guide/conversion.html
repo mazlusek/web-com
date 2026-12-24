@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converting a Delphi project to Lazarus - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: Converting a Delphi project to Lazarus.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html" aria-current="page">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="converting-a-delphi-project-to-lazarus">Converting a Delphi project to Lazarus</h1>
+<p><strong>Tools | Convert Delphi Project to Lazarus...</strong> (also in the project view menu) turns a Delphi project into a Lazarus project in Delphi mode, so that it can be opened in Lazarus and built with Free Pascal. Select a <code>.dproj</code>, <code>.dpr</code> or <code>.dpk</code> first. The action asks for an output directory (default: a <code>lazarus</code> folder next to the project), writes the files there and opens <code>conversion-report.txt</code>. The Delphi sources are never changed.</p>
+<p>Build events and resource scripts that a <code>.dproj</code> lists are not carried over; the report says so.</p>
+<h2 id="what-is-written">What is written</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Delphi</th><th scope="col">Lazarus</th></tr></thead><tbody><tr><td><code>.dproj</code> and <code>.dpr</code> (application, console program, library)</td><td><code>.lpi</code> and <code>.lpr</code></td></tr><tr><td><code>.dproj</code> and <code>.dpk</code> (package)</td><td><code>.lpk</code> (<code>{$RUNONLY}</code> becomes run-time only, <code>{$DESIGNONLY}</code> design-time only)</td></tr><tr><td>unit search path, include path, <code>DCC_Define</code>, unit output, executable output</td><td><code>OtherUnitFiles</code>, <code>IncludeFiles</code>, <code>-d</code> options, <code>UnitOutputDirectory</code>, target file name</td></tr><tr><td>I/O, range and overflow checks, optimization, debug information</td><td>the matching Lazarus check settings, <code>-O</code> and <code>-g</code></td></tr><tr><td>build configurations (Debug, Release, ...)</td><td>build modes of the <code>.lpi</code> (the default platform supplies the settings; a package has one set of options)</td></tr><tr><td><code>.dfm</code> form (binary or text)</td><td><code>.lfm</code> through the built-in converter; the form is registered in the <code>.lpi</code> with its component name and base class</td></tr><tr><td><code>{$R *.dfm}</code></td><td><code>{$R *.lfm}</code></td></tr><tr><td>required packages <code>rtl</code>, <code>vcl</code>, <code>vclx</code>, <code>vcldb</code>, <code>dbrtl</code>, <code>xmlrtl</code>, <code>designide</code></td><td>no entry, <code>LCL</code>, <code>FCL</code>, <code>IDEIntf</code></td></tr><tr><td>syntax</td><td><code>SyntaxMode</code> Delphi plus <code>-Mdelphiunicode</code> (Delphi string semantics)</td></tr></tbody></table></div>
+<p>A unit is referenced where it is when nothing in it has to change. A unit with a form, or whose <code>uses</code> clause contains a scoped Delphi name, is written as a converted copy below the output directory (units from outside the project folder go to <code>external/</code>); the folders of the originals stay on the unit and include path so that <code>{$I}</code> files and neighbouring units are still found. Unit names are mapped in every <code>uses</code> and <code>contains</code> clause: for example <code>Vcl.Forms</code> becomes <code>Forms</code>, <code>System.SysUtils</code> becomes <code>SysUtils</code> and <code>Vcl.Mask</code> becomes <code>MaskEdit</code>. The table has 48 entries and every target is checked against the Lazarus and FPC sources. A program that uses <code>Forms</code> gets the LCL unit <code>Interfaces</code> in front of its <code>uses</code> clause, and its <code>{$R *.res}</code> line is dropped (Lazarus keeps the application resources in the project).</p>
+<h2 id="units-that-exist-on-windows-only">Units that exist on Windows only</h2>
+<p><code>Windows</code>, <code>Messages</code>, <code>ShellAPI</code>, <code>ActiveX</code>, <code>CommCtrl</code>, <code>ShlObj</code> and <code>ComObj</code> exist in Free Pascal only for Windows targets. The conversion makes them conditional in every <code>uses</code> clause, with or without the <code>Winapi.</code> or <code>System.Win.</code> prefix:</p>
+<pre><code>uses
+  {$IFDEF MSWINDOWS}Windows{$ELSE}LCLIntf, LCLType{$ENDIF}, {$IFDEF MSWINDOWS}Messages{$ELSE}LMessages{$ENDIF},
+  SysUtils{$IFDEF MSWINDOWS}, ShellAPI{$ENDIF};</code></pre>
+<p><code>MSWINDOWS</code> is defined by Delphi and by Free Pascal for Windows targets. <code>LCLIntf</code>, <code>LCLType</code> and <code>LMessages</code> belong to the LCL, so the project then requires the <code>LCL</code> package. When a unit takes a name from <code>Windows</code> that only <code>Types</code> or <code>SysUtils</code> declares on other platforms (<code>TRect</code>, <code>Rect</code>, <code>Sleep</code>), that unit is added to the other branch. A unit that the source already lists is not added again, an entry that already stands in a block conditional on Windows is left as it is, a unit of the project with one of these names is not touched, and converting the result again changes nothing.</p>
+<p>The portable units cover only a part of the Windows API. Every name from one of the units above that nothing provides elsewhere is a warning with the file and line, unless it stands in a block conditional on Windows: put such code into <code>{$IFDEF MSWINDOWS}</code> or replace it, otherwise the project builds for Windows only. A name that another unit does provide, but one the source does not use, is reported with that unit. The names come from the units of Free Pascal 3.2.2 and LCL 4.0 and are matched textually, so a member of an ancestor class with the name of an API routine can be reported although it compiles. The LCL routines may differ from the Windows API in parameters and behaviour, and those that draw or show windows need the unit <code>Interfaces</code>, which the converter adds to a program that uses <code>Forms</code>.</p>
+<p>The converted project is compiled with <code>-Mdelphiunicode</code>, where <code>PChar</code> is <code>PWideChar</code>, while the generic names of the Free Pascal <code>Windows</code> unit and the string parameters of the LCL routines take <code>PAnsiChar</code>. A call that passes a string to one of them does not compile: use the <code>W</code> routine of the Windows API (<code>ShellExecuteW</code>) or convert the string to UTF-8 for the LCL (<code>PAnsiChar(UTF8Encode(Text))</code>). The report does not look for this.</p>
+<h2 id="the-conversion-report">The conversion report</h2>
+<p>Every note has a severity: information, warning (review it) or unsupported (Free Pascal or Lazarus cannot do it). The report lists at least:</p>
+<ul><li>FireMonkey: a <code>.fmx</code> form, an <code>FMX.*</code> unit or an <code>fmx</code> package (unsupported; no <code>.lfm</code> is written for an FMX form).</li><li>Delphi compiler features: <code>{$LIBSUFFIX}</code>, <code>{$IMAGEBASE}</code>, <code>{$IMPLICITBUILD}</code>, <code>{$DESCRIPTION}</code>, <code>{$RTTI}</code>, <code>{$SETPE*}</code>, <code>{$HPPEMIT}</code> and the like, resource scripts and other resources that are not <code>.res</code>, <code>.dfm</code> or <code>.lfm</code>, and inline assembler blocks.</li><li>Syntax Free Pascal 3.2 does not have (unsupported): <code>reference to</code> types, inline <code>var</code> and <code>const</code>, <code>for var</code>, anonymous methods. These are found by a text scan with comments and strings masked out, so the numbers are a guide, not a parse.</li><li>Generic methods (information): Free Pascal needs explicit type arguments where Delphi infers them.</li><li>Delphi units without a counterpart (<code>System.UITypes</code>, <code>System.IOUtils</code>, <code>System.Rtti</code>, <code>System.JSON</code>, <code>Vcl.Themes</code>, and every other scoped <code>System.</code>, <code>Vcl.</code>, <code>Winapi.</code>, <code>Data.</code>, <code>Xml.</code>, <code>Web.</code> unit not in the table), with a hint where one exists. A unit named in a conditional branch that does not apply is reported too, because the text scan does not evaluate conditionals.</li><li>Components of a form that Lazarus does not know: the visual ones become a <code>TPanel</code>, the others a <code>TComponent</code>; the form notes also list the classes the built-in LCL catalog does not list, whose packages must be installed in Lazarus.</li><li>Properties that Lazarus does not have (for example <code>OldCreateOrder</code>, <code>ExplicitLeft</code>, <code>Margins</code>), unit scope names, unit aliases, dcc switches, search paths with macros that could not be expanded, and required packages that must be converted too.</li></ul>
+<h2 id="what-is-not-converted">What is not converted</h2>
+<p>The conversion does not rewrite Delphi code; it chooses the Delphi mode and maps the names. Code that Free Pascal 3.2 cannot compile stays in the sources and is reported, and so are calls of the Windows API without a portable counterpart. Component libraries are not converted (their packages must exist for Lazarus). The <code>.lpi</code> and <code>.lpk</code> files were not opened in the Lazarus IDE. See <a href="limitations.html">limitations</a>.</p>
+<h2 id="verification">Verification</h2>
+<p>The sample project <code>windows-portable</code> is a VCL application that uses the Windows API through names the portable units provide, and the sample <code>windows-only</code> a console program that needs Windows and shows the warnings. A headless check converts the sample Delphi projects, three synthetic projects (a VCL application with a form of an unknown component, a FireMonkey unit and a run-time package with <code>{$LIBSUFFIX}</code> and assembler) and all 83 Spring4D package projects. Each result is read back with the plugin's own project loader and compared with the original: the same units (converted copies where written), the same defines, every unit and include path kept, the same unit output, the Delphi dialect and the same configuration names. Every <code>.lpi</code> and <code>.lpk</code> is well-formed XML, every <code>.lfm</code> parses, and the converted units and the <code>.lpr</code> have as many syntax errors as the originals. With <code>fpc</code> the converted samples are also compiled with <code>-s</code> next to their originals.</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>

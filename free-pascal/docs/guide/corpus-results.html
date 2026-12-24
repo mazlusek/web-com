@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corpus results - Free Pascal plugin</title>
+<meta name="description" content="User guide of the Free Pascal plugin for IntelliJ: Corpus results.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Free Pascal plugin</a>
+<nav aria-label="Main"><a href="../features.html">Features</a><a href="../install.html">Install</a><a href="index.html" aria-current="page">Documentation</a><a href="../download.html">Download</a><a href="../support.html">Support</a></nav>
+</header>
+<div class="layout">
+<nav class="side" aria-label="User guide"><ul>
+<li><a href="index.html">Guide</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="compilers.html">Compiler setup</a></li>
+<li><a href="toolchain.html">Toolchain wizard</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="packages.html">Lazarus packages</a></li>
+<li><a href="compiling.html">Compiling</a></li>
+<li><a href="build-and-run.html">Build and run</a></li>
+<li><a href="designer.html">Form designer</a></li>
+<li><a href="editing.html">Editing assistance</a></li>
+<li><a href="debugger.html">Debugger</a></li>
+<li><a href="testing.html">Running unit tests</a></li>
+<li><a href="mcp.html">MCP server</a></li>
+<li><a href="conversion.html">Delphi to Lazarus</a></li>
+<li><a href="corpus-results.html" aria-current="page">Corpus results</a></li>
+<li><a href="indexing.html">Indexing time and memory</a></li>
+<li><a href="compatibility.html">IDE and dialect compatibility</a></li>
+<li><a href="limitations.html">Limitations</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+</ul></nav>
+<main id="content" class="prose">
+<h1 id="corpus-results">Corpus results</h1>
+<p>Numbers measured on 2026-12-17. Nothing on this page is estimated or copied from an earlier run: The sources are parsed and resolved with the plugin's own lexer, parser and resolver, without a project file, so no defines or search paths of a project apply; the corpus directory itself is the only library path, which is where the include files of Spring4D live. Corpus commits: Spring4D <code>Source</code> <code>3e9710338252a79dc22deff2682a31d5e2c477f1</code>; Lazarus <code>lcl</code> <code>3202ecda9765551a367b57f75fbd81f0b773473e</code>; Lazarus <code>components</code> <code>3202ecda9765551a367b57f75fbd81f0b773473e</code>; Lazarus <code>ide</code> <code>3202ecda9765551a367b57f75fbd81f0b773473e</code>.</p>
+<h2 id="parsing">Parsing</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Corpus</th><th scope="col">Files</th><th scope="col">Without errors</th><th scope="col">Only unresolved includes</th><th scope="col">Negative tests</th><th scope="col">Syntax failures</th><th scope="col">Declarations</th></tr></thead><tbody><tr><td>Spring4D <code>Source</code></td><td>263</td><td>263</td><td>0</td><td>0</td><td>0</td><td>41242</td></tr><tr><td>Lazarus <code>lcl</code></td><td>1047</td><td>944</td><td>49</td><td>0</td><td>54</td><td>384198</td></tr><tr><td>Lazarus <code>components</code></td><td>3114</td><td>2949</td><td>87</td><td>2</td><td>76</td><td>456235</td></tr><tr><td>Lazarus <code>ide</code></td><td>168</td><td>167</td><td>1</td><td>0</td><td>0</td><td>41346</td></tr></tbody></table></div>
+<h2 id="resolution">Resolution</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Corpus</th><th scope="col">Files</th><th scope="col">References</th><th scope="col">Resolved</th><th scope="col">Into the corpus</th><th scope="col">External</th><th scope="col">Real miss candidates</th><th scope="col">Intra-corpus rate</th><th scope="col">Pessimistic bound</th><th scope="col">Exceptions</th></tr></thead><tbody><tr><td>Spring4D <code>Source</code></td><td>261</td><td>127455</td><td>100262</td><td>100262</td><td>27012</td><td>181</td><td>99.82%</td><td>92.14%</td><td>0</td></tr><tr><td>Lazarus <code>lcl</code></td><td>619</td><td>840876</td><td>648487</td><td>648487</td><td>191888</td><td>501</td><td>99.92%</td><td>89.40%</td><td>0</td></tr><tr><td>Lazarus <code>components</code></td><td>2889</td><td>2051662</td><td>1561637</td><td>1561637</td><td>482592</td><td>7433</td><td>99.53%</td><td>85.06%</td><td>0</td></tr><tr><td>Lazarus <code>ide</code></td><td>156</td><td>188410</td><td>121812</td><td>121812</td><td>65774</td><td>824</td><td>99.33%</td><td>88.68%</td><td>0</td></tr></tbody></table></div>
+<h2 id="inspection-findings">Inspection findings</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Inspection</th><th scope="col">Spring4D <code>Source</code></th><th scope="col">Lazarus <code>lcl</code></th><th scope="col">Lazarus <code>components</code></th><th scope="col">Lazarus <code>ide</code></th></tr></thead><tbody><tr><td>Unused unit in uses clause</td><td>90</td><td>893</td><td>1914</td><td>84</td></tr><tr><td>Unused local variable</td><td>10</td><td>279</td><td>747</td><td>6</td></tr><tr><td>Unused private field</td><td>2</td><td>621</td><td>159</td><td>0</td></tr><tr><td>Unresolved reference</td><td>0</td><td>116</td><td>79</td><td>0</td></tr><tr><td>Duplicate identifier</td><td>0</td><td>12</td><td>169</td><td>0</td></tr><tr><td>Method hides virtual ancestor method</td><td>0</td><td>1</td><td>22</td><td>0</td></tr><tr><td>Missing inherited call</td><td>1</td><td>14</td><td>43</td><td>1</td></tr><tr><td>Function result is never set</td><td>1</td><td>3</td><td>502</td><td>0</td></tr><tr><td>Empty except block</td><td>1</td><td>6</td><td>160</td><td>9</td></tr><tr><td>Unreachable code</td><td>0</td><td>7</td><td>74</td><td>1</td></tr><tr><td>Assignment to for-loop variable</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Delphi-only syntax in a Free Pascal project</td><td>0</td><td>0</td><td>390</td><td>0</td></tr><tr><td>Inspection crashes</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Seconds for the whole measurement</td><td>87</td><td>527</td><td>665</td><td>34</td></tr></tbody></table></div>
+<h2 id="how-the-numbers-are-counted">How the numbers are counted</h2>
+<p>The corpus is the Spring4D <code>Source</code> directory and the <code>lcl</code>, <code>components</code> and <code>ide</code> directories of a Lazarus checkout. A resolution reference counts as a real miss candidate when no evidence of an external declaration exists and a declaration of that name is reachable; the intra-corpus rate is resolved-into-the-corpus divided by that plus the misses. The findings on a corpus that compiles are mostly unused-code findings; unresolved references and duplicate identifiers are false positives by construction.</p>
+</main>
+</div>
+<footer class="site"><p>Free to use under the <a href="https://mazlusek.com/free-pascal/license/">freeware licence of Mazlušek s.r.o.</a> <a href="https://plugins.jetbrains.com/plugin/37511-free-pascal">Free Pascal on JetBrains Marketplace</a>. Not affiliated with Embarcadero, JetBrains, Lazarus or the Free Pascal project.</p></footer>
+</body>
+</html>
