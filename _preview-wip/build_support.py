@@ -12,13 +12,20 @@ APPS = {
     "osvc": dict(repo="kalkulacka-osvc-podpora", email="podpora-evidence-podnikatele@mazlusek.com", name={"cs": "Evidence podnikatele", "en": "Evidence podnikatele"}),
     "zdravi": dict(repo="kalkulacka-zdravi-podpora", email="podpora-kalkulacka-zdravi@mazlusek.com", name={"cs": "Kalkulačka zdraví", "en": "Health Calculator (Kalkulačka zdraví)"},
                    linux=dict(version="0.1.14", file="kalkulackazdravi_0.1.14_amd64.deb",
-                              sha256="98786f9d3e085c916c1b105900fbadd6bf3f2a3c8660e6fcc114be275e48a17e")),
+                              sha256="98786f9d3e085c916c1b105900fbadd6bf3f2a3c8660e6fcc114be275e48a17e"),
+                   macos=dict(version="0.1.17", tag="v0.1.17-macos",
+                              builds=(dict(key="arm", file="KalkulackaZdravi-0.1.17-arm64.dmg",
+                                           sha256="365e032f4a4a53ac4a1500e2bdeb6a348655beef700510036e43276c75749822"),
+                                      dict(key="intel", file="KalkulackaZdravi-0.1.17-x86_64.dmg",
+                                           sha256="7fb8de4944232a73bac50ce4310599208789efe5d67b27a5d81dbde3a2fbd562")))),
 }
 
 T = {
     "cs": dict(other="English", other_lang="en", h1="Podpora aplikace {n}", sub="Hlášení chyb, dotazy a návody k aplikaci.",
                desc="Podpora aplikace {n} od Mazlušek s.r.o.: hlášení chyb, dotazy a wiki.",
                dl="Verze pro Linux", dlp="Verze {v} pro počítače s Debianem nebo Ubuntu (64bit).", dlb="Stáhnout pro Linux (Debian/Ubuntu, 64bit)", dlr="Stránka vydání",
+               mdl="Verze pro macOS", mdp="Verze {v} pro macOS, podepsaná a notarizovaná (Developer ID), bez reklam.",
+               mdb=dict(arm="Stáhnout pro Mac s Apple Silicon", intel="Stáhnout pro Mac s procesorem Intel"),
                c1="Nahlásit chybu nebo dotaz", p1="Založte nové téma v issue trackeru. Potřebujete k tomu účet na GitHubu.", b1="Otevřít issue tracker",
                c2="Wiki", p2="Návody a odpovědi na časté dotazy.", b2="Otevřít wiki",
                c3="E-mail", p3="Bez účtu na GitHubu nám napište e-mailem.",
@@ -28,6 +35,8 @@ T = {
     "en": dict(other="Čeština", other_lang="cs", h1="{n} support", sub="Bug reports, questions and guides for the app.",
                desc="Support for {n} by Mazlušek s.r.o.: bug reports, questions and wiki.",
                dl="Linux version", dlp="Version {v} for computers running Debian or Ubuntu (64-bit).", dlb="Download for Linux (Debian/Ubuntu, 64-bit)", dlr="Release page",
+               mdl="macOS version", mdp="Version {v} for macOS, signed and notarized (Developer ID), no ads.",
+               mdb=dict(arm="Download for Apple Silicon Macs", intel="Download for Intel Macs"),
                c1="Report a bug or ask a question", p1="Open a new topic in the issue tracker. A GitHub account is required.", b1="Open issue tracker",
                c2="Wiki", p2="Guides and answers to frequent questions.", b2="Open wiki",
                c3="E-mail", p3="No GitHub account? Write to us by e-mail.",
@@ -58,6 +67,20 @@ def linux_download(app, t):
             f'<a href="{base}/tag/v{release["version"]}" rel="noopener">{t["dlr"]}</a></p></div>')
 
 
+def macos_download(app, t):
+    """Offers the notarized macOS disk images, linked by tag because the latest release is the Linux one."""
+    release = app.get("macos")
+    if not release:
+        return ""
+    base = f"{GITHUB}/{app['repo']}/releases"
+    builds = "".join(
+        f'<p style="margin-top:1rem"><a class="btn btn-primary" href="{base}/download/{release["tag"]}/{b["file"]}" rel="noopener">{t["mdb"][b["key"]]}</a></p>'
+        f'<p style="overflow-wrap:anywhere">SHA-256: <code>{b["sha256"]}</code></p>'
+        for b in release["builds"])
+    return (f'<div class="card"><h3>{t["mdl"]}</h3><p>{t["mdp"].format(v=release["version"])}</p>{builds}'
+            f'<p style="margin-top:1rem"><a href="{base}/tag/{release["tag"]}" rel="noopener">{t["dlr"]}</a></p></div>')
+
+
 def page(slug, lang):
     app, t = APPS[slug], T[lang]
     n = html.escape(app["name"][lang])
@@ -69,7 +92,7 @@ def page(slug, lang):
     title, desc = f"{t['h1'].format(n=n)} – Mazlušek s.r.o.", t["desc"].format(n=n)
     card = lambda h, p, b="": f'<div class="card"><h3>{h}</h3><p>{p}</p>{b}</div>'
     btn = lambda href, label: f'<p style="margin-top:1rem"><a class="btn btn-primary" href="{href}" rel="noopener">{label}</a></p>'
-    cards = (linux_download(app, t) + card(t["c1"], t["p1"], btn(repo + "/issues", t["b1"])) + card(t["c2"], t["p2"], btn(repo + "/wiki", t["b2"]))
+    cards = (linux_download(app, t) + macos_download(app, t) + card(t["c1"], t["p1"], btn(repo + "/issues", t["b1"])) + card(t["c2"], t["p2"], btn(repo + "/wiki", t["b2"]))
              + card(t["c3"], t["p3"], f'<p style="margin-top:1rem">{mail_link(app["email"])}</p>'))
     return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="index,follow">'
